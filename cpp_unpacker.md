@@ -1,3 +1,3 @@
 # msgpack::unpacker
 
-http://www.slideshare.net/taka111/msgpackc
+[internal mechanism](http://www.slideshare.net/taka111/msgpackc)
