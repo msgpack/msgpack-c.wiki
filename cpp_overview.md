@@ -17,3 +17,10 @@ When you set the C++11 or later compiler option, msgpack-c enables C++11 functio
 
     g++ -std=c++11 -Ipath_to_msgpack-c/include your_program.cpp
 
+## Using msgpack
+
+* pack
+* [unpack](cpp_unpacker)
+* object
+* zone
+* adaptor
