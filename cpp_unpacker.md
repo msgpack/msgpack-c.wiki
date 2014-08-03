@@ -42,6 +42,13 @@ msgpack::unpacked some_function(const char* data, std::size_t len) {
     unpack(result, data, len);
     return result;
 }
+
+void foo() {
+    ...
+    msgpack::unpacked handle = some_function(data, len);
+    // Use object
+    msgpack::object obj = handle.get();
+
 ```
 
 You can also get msgpack::zone from msgpack::unpacked using zone(). That is for advanced use cases. In typical use cases, using msgpack::unpacked and get msgpack::object from that is good enough.
@@ -67,7 +74,7 @@ If the buffer countains multiple msgpack data, use the following function:
 void unpack(unpacked& result, const char* data, std::size_t len, std::size_t& off);
 ```
 
-For example:
+If you know the number of msgpack data, you can write as follows:
 
 ```C++
 // Caller knows there are three msgpack data in the buffer.
@@ -90,17 +97,84 @@ void some_function(const char* buffer, std::size_t len) {
     ...
 ```
 
-Those msgpack::unpack functions may throw msgpack::unpack_error.
-* You get "parse error" when the buffer's msgpack data is invalid format.
-* You get "insufficient bytes" when the buffer from off(offset) position contains incomplete msgpack data.
+If you don't know the number of msgpack data but data is complete, you can write as follows:
 
-In order to use these functions, the client need to know the number of msgpack data. If it is unpredictable, then use msgpack::unpacker.
+```C++
+void some_function(const char* buffer, std::size_t len) {
+    std::size_t off = 0;
+
+    while (off != len) {
+        msgpack::unpacked result;
+        unpack(result, buffer, len, off);
+        msgpack::object obj(result.get());
+        // Use obj
+    }
+}
+```
+
+Those msgpack::unpack functions may throw msgpack::unpack_error.
+* You get msgpack::unpack_error with "parse error" message if the buffer's msgpack data is invalid format.
+* You get msgpack::unpack_error with "insufficient bytes" message if the buffer from off(offset) position contains incomplete msgpack data.
+
+In order to use these unpack functions, the client need to prepare sevral number of complete msgpack data. If the client may get incomplete msgpack data, then use msgpack::unpacker.
 
 ## msgpack controls a buffer
 
-msgpack provides a buffer management functionality named msgpack::unpacker. Motivations to use msgpack::unpacker is as follows:
+msgpack provides a buffer management functionality named msgpack::unpacker. msgpack::unpacker is sutable for the following motivations:
 * msgpack data is chopped, and the client doesn't know when it will complete. This is a typical situation when you develop streaming applications.
 * You want to minimize copy opperations.
+
+Here is the basic interface of msgpack::unpacker:
+
+```C++
+#ifndef MSGPACK_UNPACKER_INIT_BUFFER_SIZE
+#define MSGPACK_UNPACKER_INIT_BUFFER_SIZE (64*1024)
+#endif
+
+#ifndef MSGPACK_UNPACKER_RESERVE_SIZE
+#define MSGPACK_UNPACKER_RESERVE_SIZE (32*1024)
+#endif
+
+class unpacker {
+public:
+    unpacker(std::size_t init_buffer_size = MSGPACK_UNPACKER_INIT_BUFFER_SIZE);
+    void reserve_buffer(std::size_t size = MSGPACK_UNPACKER_RESERVE_SIZE);
+    char* buffer();
+    void buffer_consumed(std::size_t size);
+    bool next(unpacked& result);
+```
+
+Here is a basic pattern to use unpacker:
+
+
+```C++
+// The size may decided by receive performance, transmit layer's protocol and so on.
+std::size_t const try_read_size = 100;
+
+msgpack::unpacker unp;
+
+// Message receive loop
+while (/* block until input becomes readable */) {
+    unp.reserve_buffer(try_read_size);
+    // unp has at least try_read_size buffer on this point.
+
+    // input is a kind of I/O library object.
+    // read message to msgpack::unpacker's internal buffer directly.
+    std::size_t actual_read_size = input.readsome(unp.buffer(), try_read_size);
+
+    // tell msgpack::unpacker actual consumed size.
+    unp.buffer_consumed(actual_read_size);
+
+    msgpack::unpacked result;
+    // Message pack data loop
+    while(unp.next(result)) {
+        msgpack::object obj(result.get());
+        // Use obj
+    }
+    // All complete msgpack message is proccessed at this point,
+    // then continue to read addtional message.
+}
+```
 
 
 [internal mechanism](http://www.slideshare.net/taka111/msgpackc)
