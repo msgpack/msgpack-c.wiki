@@ -19,7 +19,7 @@ When you set the C++11 or later compiler option, msgpack-c enables C++11 functio
 
 ## Using msgpack
 
-* pack
+* [pack](cpp_packer)
 * [unpack](cpp_unpacker)
 * object
 * zone
