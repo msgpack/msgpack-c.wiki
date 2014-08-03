@@ -6,30 +6,30 @@ The msgpack::unpacker unpacks msgpack::object from a buffer contains [msgpack fo
 
 If msgpack user, client, has prepared a buffer that contains msgpack format data, use the following functions:
 
-   void unpack(unpacked& result, const char* data, size_t len);
-   void unpack(unpacked& result, const char* data, size_t len, size_t& off);
+    void unpack(unpacked& result, const char* data, size_t len);
+    void unpack(unpacked& result, const char* data, size_t len, size_t& off);
 
 If the buffer cointains one msgpack data, just pass the buffer address and length:
 
-   void unpack(unpacked& result, const char* data, size_t len);
+    void unpack(unpacked& result, const char* data, size_t len);
 
 If the buffer countains multiple msgpack data, use the following function:
 
-   void unpack(unpacked& result, const char* data, size_t len, size_t& off);
+    void unpack(unpacked& result, const char* data, size_t len, size_t& off);
 
 For example,
 
-   msgpack::unpacked result1;
-   msgpack::unpacked result2;
-   msgpack::unpacked result3;
-   std::size_t off = 0;
+    msgpack::unpacked result1;
+    msgpack::unpacked result2;
+    msgpack::unpacked result3;
+    std::size_t off = 0;
 
-   // Unpack the first msgpack data
-   void unpack(result1, data, len, off);
-   // Unpack the second msgpack data
-   void unpack(result2, data, len, off);
-   // Unpack the third msgpack data
-   void unpack(result3, data, len, off);
+    // Unpack the first msgpack data
+    void unpack(result1, data, len, off);
+    // Unpack the second msgpack data
+    void unpack(result2, data, len, off);
+    // Unpack the third msgpack data
+    void unpack(result3, data, len, off);
 
 In order to use above approach, the client need to know the number of msgpack data. If it is unpredictable, then use msgpack::unpacker.
 
