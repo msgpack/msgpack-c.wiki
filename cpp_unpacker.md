@@ -124,7 +124,7 @@ msgpack provides a buffer management functionality named msgpack::unpacker. msgp
 * msgpack data is chopped, and the client doesn't know when it will complete. This is a typical situation when you develop streaming applications.
 * You want to minimize copy opperations.
 
-Here is the basic interface of msgpack::unpacker:
+Here is the basic (not all) interface of msgpack::unpacker:
 
 ```C++
 #ifndef MSGPACK_UNPACKER_INIT_BUFFER_SIZE
@@ -142,9 +142,10 @@ public:
     char* buffer();
     void buffer_consumed(std::size_t size);
     bool next(unpacked& result);
+};
 ```
 
-Here is a basic pattern to use unpacker:
+Here is a basic pattern using msgpack::unpacker:
 
 
 ```C++
