@@ -176,5 +176,6 @@ while (/* block until input becomes readable */) {
 }
 ```
 
+msgpack::unpacker::next() returns true if one complete msgpack messege is proccessed. If msgpack message is correct but insufficient, it returns false. However, parsing proccess is proceeded and the context information is preserved in the msgpack::unpacker. It helps leveling the load of parse.
 
-[internal mechanism](http://www.slideshare.net/taka111/msgpackc)
+When msgpack message contains binary data or string data, they are not copied but referenced from msgpack::object. See the [internal mechanism](http://www.slideshare.net/taka111/msgpackc).
