@@ -135,8 +135,9 @@ All msgpack data in a client buffer will be copied to msgpack::zone by default.
 
 ![Default behavior](fig_unpack_cli_def.png)
 
-You can customize the behavior using unpack_reference_func. That function is called when STR, BIN, and EXT are unpacking. If the function returns true, the msgpack::object corresponding to STR, BIN, and EXT point to client buffer. So the client needs to keep the buffer's lifetime at least until msgpack::object is destroyed.
+You can customize the behavior using unpack_reference_func. That function is called when STR, BIN, and EXT are unpacking. If the function returns true, the msgpack::object corresponding to STR, BIN, and EXT point to client buffer. So the client needs to keep the buffer's lifetime at least until msgpack::object is destroyed. If the function returns false, the msgpack::object point to STR, BIN, and EXT payloads on msgpack::zone that are copied from the client buffer.
 
+![Default behavior](fig_unpack_cli_func.png)
 
 ## msgpack controls a buffer
 
