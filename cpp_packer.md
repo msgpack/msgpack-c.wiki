@@ -82,6 +82,7 @@ public:
          m_chunk_size(chunk_size)
     {
         ...
+    }
 };
 ```
 
@@ -102,7 +103,7 @@ inline packer<Stream>& packer<Stream>::pack_fix_int64(int64_t d)
 ```
 
 ### zbuffer
-The contents of zbuffer is commpressed using zlig.
+The contents of zbuffer is commpressed using zlib.
 
 ### fbuffer
 The contents of fbuffer is stored to file using c-style FILE*.
