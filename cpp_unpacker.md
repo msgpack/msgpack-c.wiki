@@ -54,7 +54,7 @@ void foo() {
 
 You can also get msgpack::zone from msgpack::unpacked using zone(). That is for advanced use cases. In typical use cases, using msgpack::unpacked and get msgpack::object from that is good enough.
 
-When you want to control a buffer memory precisely, unpacked::reference() is useful. After unpacking, unpacked::reference() returns true if unpacked msgpack::object references to a buffer, otherwise returns false. When you call unpack(), the buffer is the argument that you pass. When you call unpacker::next(), the buffer is unpacker's internal buffer. 
+When you want to control a buffer memory precisely, unpacked::reference() is useful. After unpacking, unpacked::reference() returns true if unpacked msgpack::object references to a buffer, otherwise returns false. When you call unpack(), the buffer is the argument that you pass. When you call unpacker::next(), the buffer is unpacker's internal buffer.
 
 ## Client controls a buffer
 
@@ -139,6 +139,66 @@ All msgpack data in a client buffer will be copied to msgpack::zone by default.
 ![Default behavior](fig_unpack_cli_def.png)
 
 You can customize the behavior using unpack_reference_func. That function is called when STR, BIN, and EXT are unpacking. If the function returns true, the msgpack::object corresponding to STR, BIN, and EXT point to client buffer. So the client needs to keep the buffer's lifetime at least until msgpack::object is destroyed. If the function returns false, the msgpack::object point to STR, BIN, and EXT payloads on msgpack::zone that are copied from the client buffer.
+
+unpack_reference_func is defined as follows:
+
+```C++
+typedef bool (*unpack_reference_func)(type::object_type type, uint64_t length, void* user_data);
+```
+
+type::object_type is defined as follows:
+
+```C++
+namespace type {
+    enum object_type {
+        NIL                 = MSGPACK_OBJECT_NIL,
+        BOOLEAN             = MSGPACK_OBJECT_BOOLEAN,
+        POSITIVE_INTEGER    = MSGPACK_OBJECT_POSITIVE_INTEGER,
+        NEGATIVE_INTEGER    = MSGPACK_OBJECT_NEGATIVE_INTEGER,
+        DOUBLE              = MSGPACK_OBJECT_DOUBLE,
+        STR                 = MSGPACK_OBJECT_STR,
+        BIN                 = MSGPACK_OBJECT_BIN,
+        ARRAY               = MSGPACK_OBJECT_ARRAY,
+        MAP                 = MSGPACK_OBJECT_MAP,
+        EXT                 = MSGPACK_OBJECT_EXT
+    };
+}
+```
+
+When msgpack unpacking object from a buffer, unpack_reference_func is called with 'type' as the unpacking type, 'length' as the payload size, and 'user_data' as the argument user_data  when you pass to msgpack::unpack(). You may get STR, BIN, and EXT as a type parameter. Other types are never appeared becaulse the msgpack::object that have other types are created by conversion. On the contrary, STR, BIN, and EXT's payloads can be used directly from msgpack::object.
+
+'size' means a payload size. The payload size for STR and BIN, it is actual data size. For EXT, it is EXT's type and data size.
+
+Here is an example implementation of unpack_reference_func.
+```C++
+bool my_reference_func(type::object_type type, uint64_t length, void* user_data) {
+    switch (type) {
+    case: type::STR:
+        // Small strings are copied.
+        if (length < 32) return false;
+        break;
+    case: type::BIN:
+        // BIN is always copied.
+        return false;
+    case: type::EXT:
+        // fixext's are copied.
+        switch (length) {
+        case  1+1:
+        case  2+1:
+        case  4+1:
+        case  8+1:
+        case 16+1:
+            return false;
+        }
+    default:
+        assert(false);
+    }
+    // otherwise referenced.
+    return true;
+}
+```
+
+When the size of string is equal or greater than 32bytes, then the memory layout as follows:
 
 ![Default behavior](fig_unpack_cli_func.png)
 
