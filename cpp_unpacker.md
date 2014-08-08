@@ -134,7 +134,7 @@ In order to use these unpack functions, the client need to prepare sevral number
 
 #### Memory management
 
-All msgpack data in a client buffer will be copied to msgpack::zone by default.
+All msgpack data in a client buffer will be copied to msgpack::zone by default. You can free a buffer that contains msgpack format data after unpacking.
 
 ![Default behavior](fig_unpack_cli_def.png)
 
@@ -207,7 +207,7 @@ When the size of string is equal or greater than 32bytes, then the memory layout
 
 msgpack provides a buffer management functionality named msgpack::unpacker. msgpack::unpacker is sutable for the following motivations:
 * msgpack data is chopped, and the client doesn't know when it will complete. This is a typical situation when you develop streaming applications.
-* You want to minimize copy opperations.
+* You want to minimize copy opperations without careful memory management.
 
 Here is the basic (not all) interface of msgpack::unpacker:
 
@@ -222,7 +222,9 @@ Here is the basic (not all) interface of msgpack::unpacker:
 
 class unpacker {
 public:
-    unpacker(std::size_t init_buffer_size = MSGPACK_UNPACKER_INIT_BUFFER_SIZE);
+    unpacker(unpack_reference_func f = &unpacker::default_reference_func,
+             void* user_data = nullptr,
+             std::size_t init_buffer_size = MSGPACK_UNPACKER_INIT_BUFFER_SIZE);
     void reserve_buffer(std::size_t size = MSGPACK_UNPACKER_RESERVE_SIZE);
     char* buffer();
     void buffer_consumed(std::size_t size);
@@ -264,4 +266,20 @@ while (/* block until input becomes readable */) {
 
 msgpack::unpacker::next() returns true if one complete msgpack messege is proccessed. If msgpack message is correct but insufficient, it returns false. However, parsing proccess is proceeded and the context information is preserved in the msgpack::unpacker. It helps leveling the load of parse.
 
-When msgpack message contains binary data or string data, they are not copied but referenced from msgpack::object. See the [internal mechanism](http://www.slideshare.net/taka111/msgpackc).
+When msgpack message contains binary data, string data, or ext data, they are not copied but referenced from msgpack::object by default. See the following implementation:
+
+
+```C++
+bool unpacker::default_reference_func(type::object_type type, uint64_t len, void*)
+{
+    return true;
+}
+```
+
+You can also customize unpack_reference_func. Even if you use references, you don't need to control buffer's lifetime. The buffers' lifetime is controled by msgpack using msgpack::zone's finalizer_array and msgpack::unpacker's reference counting mechanism. 
+
+So, in most cases, the default behavior is enough. If you want to control the peak of memory consumption when receiving msgpack data patterns are predictable, customizing unpack_reference_func might be useful.
+
+![unpacker behavior](fig_unpacker.png)
+
+If you want to know in detail about an internal mechanism, see [internal mechanism](http://www.slideshare.net/taka111/msgpackc), the slides are wrintten when ext support and unpack_reference_func are not implemented.
