@@ -58,8 +58,19 @@ You can also get msgpack::zone from msgpack::unpacked using zone(). That is for 
 If msgpack user, client, has prepared a buffer that contains msgpack format data, use the following functions:
 
 ```C++
-void unpack(unpacked& result, const char* data, std::size_t len);
-void unpack(unpacked& result, const char* data, std::size_t len, std::size_t& off);
+void unpack(
+    unpacked& result,
+    const char* data,
+    std::size_t len,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+
+void unpack(
+    unpacked& result,
+    const char* data,
+    std::size_t len, std::size_t& off,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
 ```
 
 If the buffer cointains one msgpack data, just pass the buffer address and length:
@@ -117,6 +128,15 @@ Those msgpack::unpack functions may throw msgpack::unpack_error.
 * You get msgpack::unpack_error with "insufficient bytes" message if the buffer from off(offset) position contains incomplete msgpack data.
 
 In order to use these unpack functions, the client need to prepare sevral number of complete msgpack data. If the client may get incomplete msgpack data, then use msgpack::unpacker.
+
+### Memory management
+
+All msgpack data in a client buffer will be copied to msgpack::zone by default.
+
+![Default behavior](fig_unpack_cli_def.png)
+
+You can customize the behavior using unpack_reference_func. That function is called when STR, BIN, and EXT are unpacking. If the function returns true, the msgpack::object corresponding to STR, BIN, and EXT point to client buffer. So the client needs to keep the buffer's lifetime at least until msgpack::object is destroyed.
+
 
 ## msgpack controls a buffer
 
