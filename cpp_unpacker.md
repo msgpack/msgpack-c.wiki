@@ -12,6 +12,7 @@ public:
     unpacked();
     const object& get() const;
     msgpack::unique_ptr<msgpack::zone>& zone();
+    bool referenced() const;
 };
 ```
 
@@ -52,6 +53,8 @@ void foo() {
 ```
 
 You can also get msgpack::zone from msgpack::unpacked using zone(). That is for advanced use cases. In typical use cases, using msgpack::unpacked and get msgpack::object from that is good enough.
+
+When you want to control a buffer memory precisely, unpacked::reference() is useful. After unpacking, unpacked::reference() returns true if unpacked msgpack::object references to a buffer, otherwise returns false. When you call unpack(), the buffer is the argument that you pass. When you call unpacker::next(), the buffer is unpacker's internal buffer. 
 
 ## Client controls a buffer
 
