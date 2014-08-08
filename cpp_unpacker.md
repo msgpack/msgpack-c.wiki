@@ -132,7 +132,7 @@ Those msgpack::unpack functions may throw msgpack::unpack_error.
 
 In order to use these unpack functions, the client need to prepare sevral number of complete msgpack data. If the client may get incomplete msgpack data, then use msgpack::unpacker.
 
-### Memory management
+#### Memory management
 
 All msgpack data in a client buffer will be copied to msgpack::zone by default.
 
@@ -190,6 +190,7 @@ bool my_reference_func(type::object_type type, uint64_t length, void* user_data)
         case 16+1:
             return false;
         }
+        break;
     default:
         assert(false);
     }
