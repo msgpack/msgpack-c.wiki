@@ -12,7 +12,6 @@ public:
     unpacked();
     const object& get() const;
     msgpack::unique_ptr<msgpack::zone>& zone();
-    bool referenced() const;
 };
 ```
 
@@ -61,6 +60,7 @@ When you want to control a buffer memory precisely, unpacked::reference() is use
 If msgpack user, client, has prepared a buffer that contains msgpack format data, use the following functions:
 
 ```C++
+// simple
 void unpack(
     unpacked& result,
     const char* data,
@@ -68,10 +68,32 @@ void unpack(
     unpack_reference_func f = nullptr,
     void* user_data = nullptr);
 
+// get referenced information
 void unpack(
     unpacked& result,
     const char* data,
-    std::size_t len, std::size_t& off,
+    std::size_t len,
+    bool& referenced,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+
+// set and get offset information
+void unpack(
+    unpacked& result,
+    const char* data,
+    std::size_t len,
+    std::size_t& off,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+
+// get referenced information
+// set and get offset information
+void unpack(
+    unpacked& result,
+    const char* data,
+    std::size_t len,
+    std::size_t& off,
+    bool& referenced,
     unpack_reference_func f = nullptr,
     void* user_data = nullptr);
 ```
@@ -81,6 +103,7 @@ If the buffer cointains one msgpack data, just pass the buffer address and lengt
 ```C++
 void unpack(unpacked& result, const char* data, std::size_t len);
 ```
+
 
 If the buffer countains multiple msgpack data, use the following function:
 
@@ -203,6 +226,33 @@ When the size of string is equal or greater than 32bytes, then the memory layout
 
 ![Default behavior](fig_unpack_cli_func.png)
 
+You can get whether the unpacked msgpack::object refer to the buffer or not using the following functions:
+
+```C++
+// get referenced information
+void unpack(
+    unpacked& result,
+    const char* data,
+    std::size_t len,
+    bool& referenced,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+
+// get referenced information
+// set and get offset information
+void unpack(
+    unpacked& result,
+    const char* data,
+    std::size_t len,
+    std::size_t& off,
+    bool& referenced,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+```
+
+If referenced is true, msgpack::object refer to the buffer that is passed as the parameter 'data', otherwise msgpack::object doesn't refer to the buffer.
+
+
 ## msgpack controls a buffer
 
 msgpack provides a buffer management functionality named msgpack::unpacker. msgpack::unpacker is sutable for the following motivations:
@@ -279,6 +329,14 @@ bool unpacker::default_reference_func(type::object_type type, uint64_t len, void
 You can also customize unpack_reference_func. Even if you use references, you don't need to control buffer's lifetime. The buffers' lifetime is controled by msgpack using msgpack::zone's finalizer_array and msgpack::unpacker's reference counting mechanism. 
 
 So, in most cases, the default behavior is enough. If you want to control the peak of memory consumption when receiving msgpack data patterns are predictable, customizing unpack_reference_func might be useful.
+
+You can get a reference information from msgpack::unpacker::next() using the following function:
+
+```C++
+    bool next(unpacked& result, bool& referenced);
+```
+
+However, mostly you don't need to use that version of next() because referenced memories are managed by unpacker.
 
 ![unpacker behavior](fig_unpacker.png)
 
