@@ -27,13 +27,12 @@ g++ -std=c++11 -Ipath_to_msgpack-c/include your_program.cpp
 
 ### Using autotools
 
-Configure and build libraries for C.
+#### Configure
 
 ```
 cd msgpack-c
 ./bootstrap
 ./congigure
-make
 ```
 
 If you want to test C++11 support, execute
@@ -46,20 +45,27 @@ instead of
 ./congigure
 ```
 
-Build and execute tests.
+
+#### Build libraries for C.
+
+```
+make
+```
+
+#### Build and execute tests.
 
 ```
 make check
 ```
 
-Install
+#### Install
 
 ```
 sudo make install
 ```
 
 ### Using cmake
-Configure
+#### Configure
 ```
 cmake .
 ```
@@ -72,19 +78,19 @@ instead of
 cmake .
 ```
 
-Build libraries for C and tests.
+#### Build libraries for C and tests.
 
 ```
 make
 ```
 
-Execute tests.
+#### Execute tests.
 
 ```
 make test
 ```
 
-Install
+#### Install
 
 ```
 sudo make install
