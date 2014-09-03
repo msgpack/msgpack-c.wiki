@@ -40,10 +40,6 @@ If you want to test C++11 support, execute
 ```
 ./congigure CXXFLAGS="-std=c++11"
 ```
-instead of
-```
-./congigure
-```
 
 
 #### Build libraries for C.
@@ -72,10 +68,6 @@ cmake .
 If you want to test C++11 support, execute
 ```
 cmake -DMSGPACK_CXX11=ON .
-```
-instead of
-```
-cmake .
 ```
 
 #### Build libraries for C and tests.
