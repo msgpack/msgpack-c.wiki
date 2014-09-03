@@ -90,7 +90,7 @@ Install
 sudo make install
 ```
 
-## Using msgpack
+## Users guide
 
 * [pack](cpp_packer)
 * [unpack](cpp_unpacker)
