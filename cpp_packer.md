@@ -230,4 +230,3 @@ MSGPACK_ADD_ENUM(TestEnumMemberClass::TestEnumType);
 ```
 
 After MSGPACK_ADD_ENUM() definition, you can pack the class, you can convert the class to msgpack::object, and you can convert msgpack::object to the class.
-

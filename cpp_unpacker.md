@@ -320,13 +320,13 @@ When msgpack message contains binary data, string data, or ext data, they are no
 
 
 ```C++
-bool unpacker::default_reference_func(type::object_type type, uint64_t len, void*)
+inline bool unpacker::default_reference_func(type::object_type type, uint64_t len, void*)
 {
     return true;
 }
 ```
 
-You can also customize unpack_reference_func. Even if you use references, you don't need to control buffer's lifetime. The buffers' lifetime is controled by msgpack using msgpack::zone's finalizer_array and msgpack::unpacker's reference counting mechanism. 
+You can also customize unpack_reference_func. Even if you use references, you don't need to control buffer's lifetime. The buffers' lifetime is controled by msgpack using msgpack::zone's finalizer_array and msgpack::unpacker's reference counting mechanism.
 
 So, in most cases, the default behavior is enough. If you want to control the peak of memory consumption when receiving msgpack data patterns are predictable, customizing unpack_reference_func might be useful.
 
