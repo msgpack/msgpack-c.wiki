@@ -92,6 +92,6 @@ sudo make install
 
 * [pack](cpp_packer)
 * [unpack](cpp_unpacker)
-* object
+* [object](cpp_object)
 * zone
 * adaptor
