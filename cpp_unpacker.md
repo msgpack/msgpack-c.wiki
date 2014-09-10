@@ -340,4 +340,4 @@ However, mostly you don't need to use that version of next() because referenced 
 
 ![unpacker behavior](fig_unpacker.png)
 
-If you want to know in detail about an internal mechanism, see [internal mechanism](http://www.slideshare.net/taka111/msgpackc), the slides are wrintten when ext support and unpack_reference_func are not implemented.
+If you want to know in detail about an internal mechanism, see [internal mechanism](http://www.slideshare.net/taka111/msgpackc), the slides were wrintten when ext support and unpack_reference_func was not implemented.
