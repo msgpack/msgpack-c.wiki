@@ -155,6 +155,50 @@ Those msgpack::unpack functions may throw msgpack::unpack_error.
 
 In order to use these unpack functions, the client need to prepare sevral number of complete msgpack data. If the client may get incomplete msgpack data, then use msgpack::unpacker.
 
+#### C++11 interface
+
+There are additional unpack functions for C++11 users. The interfaces return unpacked.
+
+```C++
+// simple
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+
+// get referenced information
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    bool& referenced,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+
+// set and get offset information
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    std::size_t& off,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+
+// get referenced information
+// set and get offset information
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    std::size_t& off,
+    bool& referenced,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr);
+```
+
+You can use the function as follows:
+```C++
+    msgpack::unpacked result = msgpack::unpack(data, len);
+```
+
 #### Memory management
 
 All msgpack data in a client buffer will be copied to msgpack::zone by default. You can free a buffer that contains msgpack format data after unpacking.
