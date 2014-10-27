@@ -1,5 +1,5 @@
 * [Home](Home)
-  * [poc/0.6](cpp_overview)
+  * [msgpack-c](cpp_overview)
     * [pack](cpp_packer)
     * [unpack](cpp_unpacker)
     * [object](cpp_object)
