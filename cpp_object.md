@@ -2,14 +2,13 @@
 
 ## What is msgpack::object
 
-msgpack::object is a kind of variant type. The internal type of the msgpack::object is corresponding to the [ms
-gpack format](https://github.com/msgpack/msgpack/blob/master/spec.md#formats).
+msgpack::object is a kind of variant type. The internal type of the msgpack::object is corresponding to the [msgpack format](https://github.com/msgpack/msgpack/blob/master/spec.md#formats).
 
 If the type of msgpack::object is array or map, the object has children. So msgpack::object is a composite structure.
 
 ![Object](fig_object1.png)
 
-When the type of msgpack::object is str, bin, or ext, the msgpack::object migit have a reference of external memory.
+When the type of msgpack::object is str, bin, or ext, the msgpack::object might have a reference of external memory.
 
 ![ObjectMemory](fig_object2.png)
 
