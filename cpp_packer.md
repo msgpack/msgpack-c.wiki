@@ -21,12 +21,12 @@ Overload declaration:
 #include <msgpack_fwd.hpp>
 
 namespace msgpack {
-MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_VERSION) {
+MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_NS) {
 
 template <typename Stream>
 packer<Stream>& operator<< (packer<Stream>& o, the_type_you_want_to_pack const& v);
 
-} // MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_VERSION)
+} // MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_NS)
 } // namespace msgpack
 ```
 
@@ -35,7 +35,7 @@ Overload definition:
 #include <msgpack_fwd.hpp>
 
 namespace msgpack {
-MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_VERSION) {
+MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_NS) {
 
 template <typename Stream>
 inline packer<Stream>& operator<< (packer<Stream>& o, the_type_you_want_to_pack const& v) {
@@ -44,7 +44,7 @@ inline packer<Stream>& operator<< (packer<Stream>& o, the_type_you_want_to_pack 
     return o;
 }
 
-} // MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_VERSION)
+} // MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_NS)
 } // namespace msgpack
 ```
 
