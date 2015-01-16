@@ -89,6 +89,7 @@ sudo make install
 
 ## Users guide
 
+* [configure](cpp_configure)
 * [pack](cpp_packer)
 * [unpack](cpp_unpacker)
 * [object](cpp_object)
