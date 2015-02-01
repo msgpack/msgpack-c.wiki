@@ -11,9 +11,10 @@ msgpack-c provides predefined adaptors.
 
 https://github.com/msgpack/msgpack/blob/master/spec.md
 
-|C++ type|msgpack::object type|
-|bool|bool|
-|char*|str|
+| C++ type | msgpack::object type |
+|:-------- |:-------------------- |
+| bool     | bool                 |
+| char*    | str                  |
 
 https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor
 
