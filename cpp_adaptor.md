@@ -11,10 +11,21 @@ msgpack-c provides predefined adaptors.
 
 https://github.com/msgpack/msgpack/blob/master/spec.md
 
-| C++ type | msgpack::object type |
-|:-------- |:-------------------- |
-| bool     | bool                 |
-| char*    | str                  |
+| C++ type          | msgpack::object type        |
+|:----------------- |:--------------------------- |
+| bool              | bool                        |
+| char*             | str                         |
+| std::deque        | array                       |
+| signed ints *1    | [positive|negative] integer |
+| unsigned ints *2  | positive integer            |
+| std::list         | array                       |
+| std::map          | array                       |
+| std::pair         | array                       |
+| std::set          | array                       |
+| std::string       | str                         |
+| std::vector       | array                       |
+| std::vector<char> | bin                         |
+
 
 https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor
 
