@@ -16,7 +16,7 @@ https://github.com/msgpack/msgpack/blob/master/spec.md
 | bool              | bool                        |
 | char*             | str                         |
 | std::deque        | array                       |
-| signed ints *1    | positive/negative]integer   |
+| signed ints *1    | positive/negative integer   |
 | unsigned ints *2  | positive integer            |
 | std::list         | array                       |
 | std::map          | array                       |
@@ -24,12 +24,12 @@ https://github.com/msgpack/msgpack/blob/master/spec.md
 | std::set          | array                       |
 | std::string       | str                         |
 | std::vector       | array                       |
-| std::vector<char> | bin                         |
+| std::vector&lt;char&gt; | bin                         |
 
 | C++11 type         | msgpack::object type        |
 |:------------------ |:--------------------------- |
 | std::array         | array                       |
-| std::array<char>   | bin                         |
+| std::array&lt;char&gt;   | bin                         |
 | std::forward_list  | array                       |
 | std::tuple         | array                       |
 | std::array         | array                       |
