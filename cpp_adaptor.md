@@ -70,7 +70,13 @@ struct your_class {
 
 The macro MSGPACK_DEFINE provides packing, converting to msgpack object with zone, and converting to your_class from msgpack::object functionalities. your_class is packed/converted as msgpack array.
 
+
+https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_intrusive.cpp
+
 #### non-intrusive approach
+
+https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp
+
 
 ### enums
 
