@@ -100,6 +100,6 @@ MSGPACK_ADD_ENUM(your_enum_class);
 
 You need to use MSGPACK_ADD_ENUM in the global namespace. And you need to use MSGPACK_ADD_ENUM before include msgpack.hpp. You might need to re-struct your source code.
 
-The macro MSGPACK_DEFINE provides [packing](cpp_packer#packing_enums), converting to msgpack object with or without zone, and converting to your_enum from msgpack::object functionalities. your_enum is packed/converted as msgpack positive/negative integer.
+The macro MSGPACK_DEFINE provides [packing](cpp_packer#packing-enums), converting to msgpack object with or without zone, and converting to your_enum from msgpack::object functionalities. your_enum is packed/converted as msgpack positive/negative integer.
 
 See an [example](https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/enum.cpp).
