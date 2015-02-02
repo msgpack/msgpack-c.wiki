@@ -236,6 +236,8 @@ If the class has MSGPACK_DEFINE() macro, you can pack the class, you can convert
 msgpack provides a convenient macro to adapt enum variables to pack function. When the class you want to pack has the enum member variables, you need to tell msgpack which is the enum type you want to pack.
 
 ```C++
+#include <msgpack_fwd.hpp>
+
 class TestEnumMemberClass
 {
 public:
@@ -257,6 +259,14 @@ public:
 
 // This macro should be written in the global namespace
 MSGPACK_ADD_ENUM(TestEnumMemberClass::TestEnumType);
+
+#include <msgpack.hpp>
+
+// ...
+// pack enums
+
 ```
 
-After MSGPACK_ADD_ENUM() definition, you can pack the class, you can convert the class to msgpack::object, and you can convert msgpack::object to the class.
+After MSGPACK_ADD_ENUM() definition, you can pack the enums.
+
+See an [example](https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/enum.cpp).
