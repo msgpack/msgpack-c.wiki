@@ -22,6 +22,23 @@ When you define the macro MSGPACK_USE_LEGACY_NAME_AS_FLOAT, both the old name an
 See the following commit:
 https://github.com/msgpack/msgpack-c/commit/737e6703df2cad06cfb16e3e0e34a02ec5212c38
 
+## MSGPACK_USE_CPP03
+
+Default value: not defined
+
+msgpack is automatically detected C++ version (C++11 or C++03). When you define MSGPACK_USE_CPP03, msgpack use C++03 stuff even if the compiler is C++11.
+
+Use C++03 stuff:
+```
+g++ -std=c++03 test.cpp
+g++ -std=c++11 -DMSGPACK_USE_CPP03 test.cpp
+```
+
+Use C++11 stuff:
+```
+g++ -std=c++11 test.cpp
+```
+
 ## MSGPACK_EMBED_STACK_SIZE
 
 Default value: 32
