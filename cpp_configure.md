@@ -2,6 +2,8 @@
 
 ## MSGPACK_USE_LEGACY_NAME_AS_FLOAT
 
+Default value: not defined
+
 According to the msgpack format, that supports IEE 754 single or double precision floating-point number:
 https://github.com/msgpack/msgpack/blob/master/spec.md#float-format-family
 
@@ -19,3 +21,15 @@ When you define the macro MSGPACK_USE_LEGACY_NAME_AS_FLOAT, both the old name an
 
 See the following commit:
 https://github.com/msgpack/msgpack-c/commit/737e6703df2cad06cfb16e3e0e34a02ec5212c38
+
+## MSGPACK_EMBED_STACK_SIZE
+
+Default value: 32
+
+When msgpack format byte stream contains composite data, it would contain array of array of ... (N times)
+
+### C++
+In C, a stack of unpack context is implemented as a std::vector. MSGPACK_EMBED_STACK_SIZE means the hint of the composite level. msgpack reserves MSGPACK_EMBED_STACK_SIZE elements of the std::vector. If the msgpack format byte stream contains over MSGPACK_EMBED_STACK_SIZE elements, std::vector is expanded. You can set the limit of the composite level. See [limit size of elements](cpp_unpacker#limit-size-of-elements).
+
+### C
+In C, a stack of unpack context is implemented as an array. MSGPACK_EMBED_STACK_SIZE means the limit of the composite level. If N >= MSGPACK_EMBED_STACK_SIZE unpacking functions return parse error.

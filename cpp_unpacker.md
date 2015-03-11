@@ -60,13 +60,56 @@ When you want to control a buffer memory precisely, unpacked::reference() is use
 If msgpack user, client, has prepared a buffer that contains msgpack format data, use the following functions:
 
 ```C++
+// simple (since C++11)
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
+
+// get referenced information (since C++11)
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    bool& referenced,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
+
+// set and get offset information (since C++11)
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    std::size_t& off,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
+
+// get referenced information
+// set and get offset information
+//  (since C++11)
+unpacked unpack(
+    const char* data,
+    std::size_t len,
+    std::size_t& off,
+    bool& referenced,
+    unpack_reference_func f = nullptr,
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
+
+```
+
+
+```C++
 // simple
 void unpack(
     unpacked& result,
     const char* data,
     std::size_t len,
     unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
 
 // get referenced information
 void unpack(
@@ -75,7 +118,8 @@ void unpack(
     std::size_t len,
     bool& referenced,
     unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
 
 // set and get offset information
 void unpack(
@@ -84,7 +128,8 @@ void unpack(
     std::size_t len,
     std::size_t& off,
     unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
 
 // get referenced information
 // set and get offset information
@@ -95,20 +140,32 @@ void unpack(
     std::size_t& off,
     bool& referenced,
     unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
 ```
 
 If the buffer cointains one msgpack data, just pass the buffer address and length:
 
 ```C++
-void unpack(unpacked& result, const char* data, std::size_t len);
+unpacked result;
+const char* data = ...
+std::size_t len = ...
+
+unpack(result, data, len);
+result = unpack(data, len); // since C++11
+
 ```
 
 
 If the buffer countains multiple msgpack data, use the following function:
 
 ```C++
-void unpack(unpacked& result, const char* data, std::size_t len, std::size_t& off);
+unpacked result;
+const char* data = ...
+std::size_t len = ...
+std::size_t off = ...
+unpack(result, data, len, off);
+result = unpack(data, len, off); // since C++11
 ```
 
 If you know the number of msgpack data, you can write as follows:
@@ -155,49 +212,61 @@ Those msgpack::unpack functions may throw msgpack::unpack_error.
 
 In order to use these unpack functions, the client need to prepare sevral number of complete msgpack data. If the client may get incomplete msgpack data, then use msgpack::unpacker.
 
-#### C++11 interface
+#### Limit size of elements
 
-There are additional unpack functions for C++11 users. The interfaces return unpacked.
+You can pass unpack_limit to unpack().
+
+Here is the definition of unpack_limit:
 
 ```C++
-// simple
-unpacked unpack(
-    const char* data,
-    std::size_t len,
-    unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
-
-// get referenced information
-unpacked unpack(
-    const char* data,
-    std::size_t len,
-    bool& referenced,
-    unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
-
-// set and get offset information
-unpacked unpack(
-    const char* data,
-    std::size_t len,
-    std::size_t& off,
-    unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
-
-// get referenced information
-// set and get offset information
-unpacked unpack(
-    const char* data,
-    std::size_t len,
-    std::size_t& off,
-    bool& referenced,
-    unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
+class unpack_limit {
+public:
+    unpack_limit(
+        std::size_t array = 0xffffffff,
+        std::size_t map = 0xffffffff,
+        std::size_t str = 0xffffffff,
+        std::size_t bin = 0xffffffff,
+        std::size_t ext = 0xffffffff,
+        std::size_t depth = 0xffffffff);
+    std::size_t array() const;
+    std::size_t map() const;
+    std::size_t str() const;
+    std::size_t bin() const;
+    std::size_t ext() const;
+    std::size_t depth() const;
+};
 ```
 
-You can use the function as follows:
+The default limits are 0xffffffff. They are the maximum value of the msgpack format. Strigtly speaking, the limit of the depth is not defined by msgpack format.
+
+If the number of elements is over unpack_limit, unpack functions throw the following exceptions:
+
 ```C++
-    msgpack::unpacked result = msgpack::unpack(data, len);
+struct size_overflow : public unpack_error {
+};
+
+struct array_size_overflow : public size_overflow {
+};
+
+struct map_size_overflow : public size_overflow {
+};
+
+struct str_size_overflow : public size_overflow {
+};
+
+struct bin_size_overflow : public size_overflow {
+};
+
+struct ext_size_overflow : public size_overflow {
+};
+
+struct depth_size_overflow : public size_overflow {
+};
 ```
+
+You can protect your application from malformed msgpack format data.
+
+See https://github.com/msgpack/msgpack-c/blob/master/test/limit.cpp
 
 #### Memory management
 
@@ -280,7 +349,8 @@ void unpack(
     std::size_t len,
     bool& referenced,
     unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
 
 // get referenced information
 // set and get offset information
@@ -291,7 +361,8 @@ void unpack(
     std::size_t& off,
     bool& referenced,
     unpack_reference_func f = nullptr,
-    void* user_data = nullptr);
+    void* user_data = nullptr,
+    unpack_limit const& limit = unpack_limit());
 ```
 
 If referenced is true, msgpack::object refer to the buffer that is passed as the parameter 'data', otherwise msgpack::object doesn't refer to the buffer.
@@ -318,7 +389,8 @@ class unpacker {
 public:
     unpacker(unpack_reference_func f = &unpacker::default_reference_func,
              void* user_data = nullptr,
-             std::size_t init_buffer_size = MSGPACK_UNPACKER_INIT_BUFFER_SIZE);
+             std::size_t init_buffer_size = MSGPACK_UNPACKER_INIT_BUFFER_SIZE,
+             unpack_limit const& limit = unpack_limit());
     void reserve_buffer(std::size_t size = MSGPACK_UNPACKER_RESERVE_SIZE);
     char* buffer();
     void buffer_consumed(std::size_t size);
