@@ -279,7 +279,7 @@ You can customize the behavior using unpack_reference_func. That function is cal
 unpack_reference_func is defined as follows:
 
 ```C++
-typedef bool (*unpack_reference_func)(type::object_type type, uint64_t length, void* user_data);
+typedef bool (*unpack_reference_func)(type::object_type type, std::size_t length, void* user_data);
 ```
 
 type::object_type is defined as follows:
@@ -307,7 +307,7 @@ When msgpack unpacking object from a buffer, unpack_reference_func is called wit
 
 Here is an example implementation of unpack_reference_func.
 ```C++
-bool my_reference_func(type::object_type type, uint64_t length, void* user_data) {
+bool my_reference_func(type::object_type type, std::size_t length, void* user_data) {
     switch (type) {
     case: type::STR:
         // Small strings are copied.
