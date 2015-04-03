@@ -48,7 +48,7 @@ inline packer<Stream>& operator<< (packer<Stream>& o, the_type_you_want_to_pack 
 } // namespace msgpack
 ```
 
-You can call packing member functions of packer<Stream> at your packing implementation. See [pack manually](cpp_packer#pack-manually).
+You can call packing member functions of packer<Stream> at your packing implementation. See [pack manually](#pack-manually).
 
 ## Buffer
 
