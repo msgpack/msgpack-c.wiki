@@ -90,7 +90,10 @@ sudo make install
 
 ## Users guide
 
-* [configure](v1_0_cpp_configure) [pack](v1_0_cpp_packer)
-* [unpack](v1_0_cpp_unpacker) [object](v1_0_cpp_object)
-* [adaptor](v1_0_cpp_adaptor) [API versioning](v1_0_cpp_versioning)
+* [configure](v1_0_cpp_configure)
+* [pack](v1_0_cpp_packer)
+* [unpack](v1_0_cpp_unpacker)
+* [object](v1_0_cpp_object)
+* [adaptor](v1_0_cpp_adaptor)
+* [API versioning](v1_0_cpp_versioning)
 * zone
