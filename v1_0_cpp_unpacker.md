@@ -272,7 +272,7 @@ See https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/test/limit.cpp
 
 All msgpack data in a client buffer will be copied to msgpack::zone by default. You can free a buffer that contains msgpack format data after unpacking.
 
-![Default behavior](fig_unpack_cli_def.png)
+![Default behavior](v1_0_fig_unpack_cli_def.png)
 
 You can customize the behavior using unpack_reference_func. That function is called when STR, BIN, and EXT are unpacking. If the function returns true, the msgpack::object corresponding to STR, BIN, and EXT point to client buffer. So the client needs to keep the buffer's lifetime at least until msgpack::object is destroyed. If the function returns false, the msgpack::object point to STR, BIN, and EXT payloads on msgpack::zone that are copied from the client buffer.
 
@@ -337,7 +337,7 @@ bool my_reference_func(type::object_type type, std::size_t length, void* user_da
 
 When the size of string is equal or greater than 32bytes, then the memory layout as follows:
 
-![Default behavior](fig_unpack_cli_func.png)
+![Default behavior](v1_0_fig_unpack_cli_func.png)
 
 You can get whether the unpacked msgpack::object refer to the buffer or not using the following functions:
 
@@ -454,6 +454,6 @@ You can get a reference information from msgpack::unpacker::next() using the fol
 
 However, mostly you don't need to use that version of next() because referenced memories are managed by unpacker.
 
-![unpacker behavior](fig_unpacker.png)
+![unpacker behavior](v1_0_fig_unpacker.png)
 
 If you want to know in detail about an internal mechanism, see [internal mechanism](http://www.slideshare.net/taka111/msgpackc), the slides were wrintten when ext support and unpack_reference_func was not implemented.

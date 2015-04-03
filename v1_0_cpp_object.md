@@ -6,11 +6,11 @@ msgpack::object is a kind of variant type. The internal type of the msgpack::obj
 
 If the type of msgpack::object is array or map, the object has children. So msgpack::object is a composite structure.
 
-![Object](fig_object1.png)
+![Object](v1_0_fig_object1.png)
 
 When the type of msgpack::object is str, bin, or ext, the msgpack::object might have a reference of external memory.
 
-![ObjectMemory](fig_object2.png)
+![ObjectMemory](v1_0_fig_object2.png)
 
 When you use msgpack::unpacker, msgpack::unpacked manages all allocated memories. Treat msgpack::unpacked as a smart pointer.
 
@@ -18,7 +18,7 @@ When you use msgpack::unpack() function without unpack_referenc_func, msgpack::u
 
 ## Conversion
 
-![Conversion](fig_t_obj_bytes.png)
+![Conversion](v1_0_fig_t_obj_bytes.png)
 
 When you unpack msgpack format data, you get msgpack::object from msgpack::unpacked. Then you get various types values from msgpack::object.
 
