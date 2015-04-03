@@ -4,7 +4,7 @@
 
 msgpack::packer packs any data to [msgpack format](https://github.com/msgpack/msgpack/blob/master/spec.md#formats). Currently, the following formats are supported:
 
-https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor
+https://github.com/msgpack/msgpack-c/tree/cpp-1.0.1/include/msgpack/adaptor
 
 In addition, you can pack msgpack::object.
 
@@ -269,4 +269,4 @@ MSGPACK_ADD_ENUM(TestEnumMemberClass::TestEnumType);
 
 After MSGPACK_ADD_ENUM() definition, you can pack the enums.
 
-See an [example](https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/enum.cpp).
+See an [example](https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/enum.cpp).

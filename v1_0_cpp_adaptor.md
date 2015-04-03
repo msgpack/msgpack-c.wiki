@@ -45,7 +45,7 @@ msgpack::object type is defined as follows:
 https://github.com/msgpack/msgpack/blob/master/spec.md
 
 These adaptors are defined in the following directory:
-https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor
+https://github.com/msgpack/msgpack-c/tree/cpp-1.0.1/include/msgpack/adaptor
 
 ## defining custom adaptors
 
@@ -71,11 +71,11 @@ struct your_class {
 The macro MSGPACK_DEFINE provides packing, converting to msgpack object with zone, and converting to your_class from msgpack::object functionalities. your_class is packed/converted as msgpack array.
 
 
-https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_intrusive.cpp
+https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/class_intrusive.cpp
 
 #### non-intrusive approach
 
-https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp
+https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/class_non_intrusive.cpp
 
 
 ### enums
@@ -108,4 +108,4 @@ You need to use MSGPACK_ADD_ENUM in the global namespace. And you need to use MS
 
 The macro MSGPACK_DEFINE provides [packing](v1_0_cpp_packer#packing-enums), converting to msgpack object with or without zone, and converting to your_enum from msgpack::object functionalities. your_enum is packed/converted as msgpack positive/negative integer.
 
-See an [example](https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/enum.cpp).
+See an [example](https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/enum.cpp).

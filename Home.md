@@ -22,7 +22,7 @@ However, it is very difficult to maintain. msgpack-c version 1.1.x removed this 
 ## Migration 1.0.x -> 1.1.x
 All you need to do is:
 * replace msgpack_fwd.hpp with msgpack.hpp
-* Update non-intrusive adaptation codes if you have them.
+* Update [non-intrusive adaptation](v1_1_cpp_adaptor#non-intrusive-approach) codes if you have them.
 
 
 ## Discussion about this upgrade

@@ -27,9 +27,9 @@ It is used when you declare and define your custom overloads of operators.
 
 See the following example:
 
-https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp#L15
+https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/class_non_intrusive.cpp#L28
 
-https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp#L47
+https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/class_non_intrusive.cpp#L67
 
 ### MSGPACK_API_VERSION_NAMESPACE
 
@@ -77,9 +77,9 @@ It is used when you declare and define your custom overloads of operators.
 
 See the following example:
 
-https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp#L15
+https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/class_non_intrusive.cpp#L28
 
-https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp#L47
+https://github.com/msgpack/msgpack-c/blob/cpp-1.0.1/example/cpp03/class_non_intrusive.cpp#L67
 
 ## Overloading operators
 
