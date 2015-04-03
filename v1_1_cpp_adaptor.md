@@ -72,33 +72,77 @@ The macro MSGPACK_DEFINE provides packing, converting to msgpack object with zon
 https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_intrusive.cpp
 
 #### non-intrusive approach
-When you don't want to modify your class, you can use non-intrusive approach. msgpack-c provides the following four functor class template.
+When you don't want to modify your class, you can use non-intrusive approach. msgpack-c provides the following four functor class templates. Those templates are in the namespace msgpack::adaptor.
 
 ##### convert
 Converting from msgpack::object to T.
 ```C++
-msgpack::object const& operator()(msgpack::object const&, T&) const
+template <typename T>
+struct convert {
+    msgpack::object const& operator()(msgpack::object const&, T&) const;
+};
 ```
 
 ##### pack
 Packing from T into msgpack::packer<Stream>.
 ```C++
-template <typename Stream>
-msgpack::packer<Stream>& operator()(msgpack::packer<Stream>&, T const&) const
+template <typename T>
+struct pack {
+    template <typename Stream>
+    msgpack::packer<Stream>& operator()(msgpack::packer<Stream>&, T const&) const;
+};
 ```
 
 ##### object
 Set msgpack::object by T.
 ```C++
-void operator()(msgpack::object&, T const&) const
+template <typename T>
+struct object {
+    void operator()(msgpack::object&, T const&) const;
+};
 ```
 
 ##### object_with_zone
   * Set msgpack::object::with_zone by T.
 ```C++
-void operator()(msgpack::object::with_zone&, T const&) const
+template <typename T>
+struct object_with_zone {
+    void operator()(msgpack::object::with_zone&, T const&) const;
+};
 ```
 
+In order to add packing/conversion supports for your custom types, you need to specialize the templates.
+
+Here are templates that are specialized to 'your_type'.
+```C++
+template <>
+struct convert<your_type> {
+    msgpack::object const& operator()(msgpack::object const&, your_type&) const {
+        // your implementation
+    }
+};
+template <>
+struct pack<your_type> {
+    template <typename Stream>
+    msgpack::packer<Stream>& operator()(msgpack::packer<Stream>&, your_type const&) const {
+        // your implementation
+    }
+};
+template <>
+struct object<your_type> {
+    void operator()(msgpack::object&, your_type const&) const {
+        // your implementation
+    }
+};
+template <>
+struct object_with_zone<your_type> {
+    void operator()(msgpack::object::with_zone&, your_type const&) const {
+        // your implementation
+    }
+};
+```
+
+You don't need to specialize all the templates. When you want to support pack only, then you can specialze only the pack template.
 
 Example:
 
