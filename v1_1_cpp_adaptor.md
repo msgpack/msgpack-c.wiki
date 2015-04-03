@@ -74,26 +74,26 @@ https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_intrusive.c
 #### non-intrusive approach
 When you don't want to modify your class, you can use non-intrusive approach. msgpack-c provides the following four functor class template.
 
-* convert
-  * Converting from msgpack::object to T.
+##### convert
+Converting from msgpack::object to T.
 ```C++
 msgpack::object const& operator()(msgpack::object const&, T&) const
 ```
 
-* pack
-  * Packing from T into msgpack::packer<Stream>.
+##### pack
+Packing from T into msgpack::packer<Stream>.
 ```C++
 template <typename Stream>
 msgpack::packer<Stream>& operator()(msgpack::packer<Stream>&, T const&) const
 ```
 
-* object
-  * Set msgpack::object by T.
+##### object
+Set msgpack::object by T.
 ```C++
 void operator()(msgpack::object&, T const&) const
 ```
 
-* object_with_zone
+##### object_with_zone
   * Set msgpack::object::with_zone by T.
 ```C++
 void operator()(msgpack::object::with_zone&, T const&) const
