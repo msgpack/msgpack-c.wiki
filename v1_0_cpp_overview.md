@@ -1,5 +1,6 @@
-# msgpack-c This is a documentation of msgpack-c. This documentation
-focuses on C++11 and C++03.
+# msgpack-c This is a documentation of msgpack-c
+
+This documentation focuses on C++11 and C++03.
 
 ## How to use
 
