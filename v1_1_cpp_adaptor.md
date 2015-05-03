@@ -71,6 +71,22 @@ The macro MSGPACK_DEFINE provides packing, converting to msgpack object with zon
 
 https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_intrusive.cpp
 
+
+When you want to adapt your class with its base classes ,use MSGPACK_BASE macro.
+
+```C++
+#include <msgpack.hpp>
+
+struct your_class : base1, base2 {
+    int a;
+    std::string b;
+    // You can choose any order. It is represented to the msgpack array elements order.
+    MSGPACK_DEFINE(b, MSGPACK_BASE(base2), a, MSGPACK_BASE(base1));
+};
+
+// ...
+```
+
 #### non-intrusive approach
 When you don't want to modify your class, you can use non-intrusive approach. msgpack-c provides the following four functor class templates. Those templates are in the namespace msgpack::adaptor.
 
