@@ -22,7 +22,7 @@ namespace adaptor {
 template <>
 struct pack<the_type_you_want_to_pack> {
     template <typename Stream>
-    packer<Stream>& operator()(packer<Stream>& o, the_type_you_want_to_pack const& v) const {
+    msgpack::packer<Stream>& operator()(msgpack::packer<Stream>& o, the_type_you_want_to_pack const& v) const {
         // packing implementation.
         // o.pack_???(v.???);
         return o;
