@@ -3,6 +3,23 @@
 * [msgpack-c version 1.1.x](v1_1_cpp_overview) Current version
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
+# News
+msgpack is referred to as "msgpack: has very minimal forwards/backwards compatibility support when used with the typed C++ interface. Also lacks VS2010 support." in FlatBuffers Benchmarks page:
+
+https://google.github.io/flatbuffers/md__benchmarks.html
+
+I don't understand what does "very minimal forwards/backwards compatibility support when used with the typed C++ interface" mean.
+
+msgpack-c provides a flexible adaptation mechanism. See https://github.com/msgpack/msgpack-c/wiki/v1_1_cpp_adaptor
+
+Also "lacks VS2010 support." is not true. To check VS2010 support, I downloaded Visual C++ 2010 Express. Then ran cmake as follows:
+
+https://github.com/msgpack/msgpack-c#gui-on-windows
+
+I got an error. It was fatal error LNK1123. However, it has been reported as https://support.microsoft.com/en-us/kb/2757355. And solution is http://stackoverflow.com/questions/10888391/error-link-fatal-error-lnk1123-failure-during-conversion-to-coff-file-inval. I appried SP1, then problem has been solved.
+
+By the way, if you want to use the C++ part of msgpack-c, you don't need to run cmake. All you need to do is add "msgpack-c/include" to your include path. See https://github.com/msgpack/msgpack-c#c-header-only-library
+
 # Important
 msgpack-c version 1.0.x introduces [API versioning mechanism](v1_0_cpp_versioning). It requires that users need to include msgpack-c header files in correct order.
 For example,
