@@ -4,15 +4,14 @@
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+## 06/30/2015
 msgpack is referred to as "msgpack: has very minimal forwards/backwards compatibility support when used with the typed C++ interface. Also lacks VS2010 support." in FlatBuffers Benchmarks page:
 
 https://google.github.io/flatbuffers/md__benchmarks.html
 
-I don't understand what does "very minimal forwards/backwards compatibility support when used with the typed C++ interface" mean.
+I don't understand what does "very minimal forwards/backwards compatibility support when used with the typed C++ interface" mean. I believe that they should clarify their point. msgpack-c provides a flexible adaptation mechanism. See https://github.com/msgpack/msgpack-c/wiki/v1_1_cpp_adaptor
 
-msgpack-c provides a flexible adaptation mechanism. See https://github.com/msgpack/msgpack-c/wiki/v1_1_cpp_adaptor
-
-Also "lacks VS2010 support." is not true. To check VS2010 support, I downloaded Visual C++ 2010 Express. Then ran cmake as follows:
+Also "lacks VS2010 support." is not true. msgpack-c supports VS2010. To check VS2010 support, I downloaded Visual C++ 2010 Express. Then ran cmake as follows:
 
 https://github.com/msgpack/msgpack-c#gui-on-windows
 
