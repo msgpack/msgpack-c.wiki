@@ -62,6 +62,14 @@ https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor
 #### intrusive approach
 When you want to adapt your class to msgpack, use MSGPACK_DEFINE macro.
 
+| macro                | msgpack::object type        |
+|:-------------------- |:--------------------------- |
+| MSGPACK_DEFINE       | array or map *3             |
+| MSGPACK_DEFINE_ARRAY | array                       |
+| MSGPACK_DEFINE_MAP   | map                         |
+
+*3 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is adapted to array, otherwise adapted to map.
+
 ```C++
 #include <msgpack.hpp>
 
@@ -74,17 +82,31 @@ struct your_class {
 // ...
 ```
 
+Let's say a == 42, b == "ABC", the object of your_class is serialized as follows:
+```Javascript
+// array
+[42,"ABC"]
+// map (MSGPACK_USE_DEFINE_MAP is defined)
+{"a":42,"b":"ABC"}
+```
+I use JSON to help understanding. But actual condition is msgpack format.
+
 The macro MSGPACK_DEFINE provides packing, converting to msgpack object with zone, and converting to your_class from msgpack::object functionalities. your_class is packed/converted as msgpack array.
 
-
 https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_intrusive.cpp
-
 
 When you want to adapt your class with its base classes ,use MSGPACK_BASE macro.
 
 ```C++
 #include <msgpack.hpp>
-
+struct base1 {
+   int a;
+   MSGPACK_DEFINE(a);
+};
+struct base2 {
+   int a;
+   MSGPACK_DEFINE(a);
+};
 struct your_class : base1, base2 {
     int a;
     std::string b;
@@ -94,6 +116,27 @@ struct your_class : base1, base2 {
 
 // ...
 ```
+
+| macro                | msgpack::object type        |
+|:-------------------- |:--------------------------- |
+| MSGPACK_BASE         | array or map *4             |
+| MSGPACK_BASE_ARRAY   | array                       |
+| MSGPACK_BASE_MAP     | map                         |
+
+*4 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_BASE is adapted to array, otherwise adapted to map.
+
+You must use MSGPACK_BASE with MSGPACK_DEFINE, MSGPACK_BASE_ARRAY with MSGPACK_DEFINE_ARRAY, or MSGPACK_BASE_MAP with MSGPACK_DEFINE_MAP. When you use MSGPACK_BASE_MAP, the key is the STR of the base class name.
+
+Let's say base1::a == 1, base2::a == 2, your_class::a == 42, and your_class::b == "ABC", the object of your_class is serialized as follows:
+```Javascript
+// array
+["ABC",[2],42,[1]]
+// map (MSGPACK_USE_DEFINE_MAP is defined)
+{"b":"ABC","base2":{"a":2},"a":42,"base1":{"a":1}}
+```
+I use JSON to help understanding. But actual condition is msgpack format.
+
+When you use an array based adaptor, e.g.)MSGPACK_DEFINE_ARRAY, the order of member variables and base classes is important. The index of the msgpack::object array is corresponding to the member variables order. When you use a map based adaptor, e.g.)MSGPACK_DEFINE_MAP, the names of member variables and base classes is important. The keys of the msgpack::object map is corresponding to member variables names and the base classes names.
 
 #### non-intrusive approach
 When you don't want to modify your class, you can use non-intrusive approach. msgpack-c provides the following four functor class templates. Those templates are in the namespace msgpack::adaptor.
