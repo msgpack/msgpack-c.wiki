@@ -5,6 +5,12 @@ Default value: not defined
 msgpack-c supports boost containers. See https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor/boost
 When you use these adaptors, you need to define MSGPACK_USE_BOOST. The adaptors requires the Boost Libraries.
 
+## MSGPACK_USE_DEFINE_MAP
+
+Default value: not defined
+
+When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is an alias of MSGPACK_DEFINE_MAP and MSGPACK_BASE is an alias of MSGPACK_BASE_MAP. If you doesn't defined, MSGPACK_DEFINE is an alias of MSGPACK_DEFINE_ARRAY and MSGPACK_BASE is an alias of MSGPACK_BASE_ARRAY. See [intrusive approach](v1_1_cpp_adaptor#intrusive-approach).
+
 ## MSGPACK_USE_LEGACY_NAME_AS_FLOAT
 
 Default value: not defined
@@ -51,7 +57,7 @@ Default value: 32
 When msgpack format byte stream contains composite data, it would contain array of array of ... (N times)
 
 ### C++
-In C, a stack of unpack context is implemented as a std::vector. MSGPACK_EMBED_STACK_SIZE means the hint of the composite level. msgpack reserves MSGPACK_EMBED_STACK_SIZE elements of the std::vector. If the msgpack format byte stream contains over MSGPACK_EMBED_STACK_SIZE elements, std::vector is expanded. You can set the limit of the composite level. See [limit size of elements](v1_0_cpp_unpacker#limit-size-of-elements).
+In C, a stack of unpack context is implemented as a std::vector. MSGPACK_EMBED_STACK_SIZE means the hint of the composite level. msgpack reserves MSGPACK_EMBED_STACK_SIZE elements of the std::vector. If the msgpack format byte stream contains over MSGPACK_EMBED_STACK_SIZE elements, std::vector is expanded. You can set the limit of the composite level. See [limit size of elements](v1_1_cpp_unpacker#limit-size-of-elements).
 
 ### C
 In C, a stack of unpack context is implemented as an array. MSGPACK_EMBED_STACK_SIZE means the limit of the composite level. If N >= MSGPACK_EMBED_STACK_SIZE unpacking functions return parse error.
