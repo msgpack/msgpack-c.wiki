@@ -70,6 +70,8 @@ When you want to adapt your class to msgpack, use MSGPACK_DEFINE macro.
 
 *3 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is adapted to array, otherwise adapted to map.
 
+When you use map based adaptor, e.g.)MSGPACK_DEFINE_MAP, you need to define MSGPACK_USE_BOOST. Because to implement map based adaptor, msgpack-c uses Boost.Preprocessor.
+
 ```C++
 #include <msgpack.hpp>
 
