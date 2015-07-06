@@ -1,5 +1,10 @@
 # configuration
 
+## MSGPACK_USE_BOOST
+Default value: not defined
+msgpack-c supports boost containers. See https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor/boost
+When you use these adaptors, you need to define MSGPACK_USE_BOOST. The adaptors requires the Boost Libraries.
+
 ## MSGPACK_USE_LEGACY_NAME_AS_FLOAT
 
 Default value: not defined

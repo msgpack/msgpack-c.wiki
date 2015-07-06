@@ -34,6 +34,14 @@ msgpack-c provides predefined adaptors for C++ primitive types and standard libr
 | std::unordered_map | array                       |
 | std::unordered_set | array                       |
 
+| boost type         | msgpack::object type        |
+|:------------------ |:--------------------------- |
+| string_ref         | str                         |
+| optional           | depends on optional type    |
+| fusion sequence    | array                       |
+
+When you use the adaptors for boost containers, you need to define MSGPACK_USE_BOOST.
+
 *1 signed ints
 signed char, signed short, signed int, signed long, signed long long
 
@@ -218,6 +226,42 @@ struct object_with_zone<my_class> {
 
 https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp
 
+#### non default constructible class support (C++11 only)
+You might want to convert to a class that doesn't have default constructor from a msgpack::object. In order to do that, you can use 'as' class template specialization.
+
+Here is a non default constructible class:
+```C++
+struct no_def_con {
+    no_def_con() = delete;
+    no_def_con(int i):i(i) {}
+    int i;
+    MSGPACK_DEFINE(i);
+};
+```
+
+Define 'as' class template specialization as follows:
+```C++
+namespace msgpack {
+MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_NS) {
+namespace adaptor {
+template <>
+struct as<no_def_con> {
+    no_def_con operator()(msgpack::object const& o) const {
+        if (o.type != msgpack::type::ARRAY) throw msgpack::type_error();
+        if (o.via.array.size != 1) throw msgpack::type_error();
+        return no_def_con(o.via.array.ptr[0].as<int>());
+    }
+};
+} // adaptor
+} // MSGPACK_API_VERSION_NAMESPACE(MSGPACK_DEFAULT_API_NS)
+} // msgpack
+```
+
+Then, you can convert to your class form msgpack::object as follows:
+```C++
+   msgpack::object o = /*...*/
+   no_def_con ndc = o.as<no_def_con>();
+```
 
 ### enums
 
