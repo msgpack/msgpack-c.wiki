@@ -56,8 +56,8 @@ Default value: 32
 
 When msgpack format byte stream contains composite data, it would contain array of array of ... (N times)
 
-### C++
+#### C++
 In C, a stack of unpack context is implemented as a std::vector. MSGPACK_EMBED_STACK_SIZE means the hint of the composite level. msgpack reserves MSGPACK_EMBED_STACK_SIZE elements of the std::vector. If the msgpack format byte stream contains over MSGPACK_EMBED_STACK_SIZE elements, std::vector is expanded. You can set the limit of the composite level. See [limit size of elements](v1_1_cpp_unpacker#limit-size-of-elements).
 
-### C
+#### C
 In C, a stack of unpack context is implemented as an array. MSGPACK_EMBED_STACK_SIZE means the limit of the composite level. If N >= MSGPACK_EMBED_STACK_SIZE unpacking functions return parse error.
