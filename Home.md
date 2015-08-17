@@ -4,6 +4,9 @@
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+## 08/17/2015
+C++11 features are supported on MSVC2015 by default. When you define MSGPACK_USE_CPP03, msgpack-c works as C++03 mode. [non default constructible class support](v1_1_cpp_adaptor#non-default-constructible-class-support-c11-only) does NOT work on MSVC2014 due to lack of Expression SFINAE support. See https://github.com/msgpack/msgpack-c/issues/343#issuecomment-131654386
+
 ## 06/30/2015
 msgpack is referred to as "msgpack: has very minimal forwards/backwards compatibility support when used with the typed C++ interface. Also lacks VS2010 support." in FlatBuffers Benchmarks page:
 

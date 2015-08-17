@@ -306,6 +306,8 @@ Then, you can convert to your class form msgpack::object as follows:
    no_def_con ndc = o.as<no_def_con>();
 ```
 
+NOTE: MSVC2015 doesn't support C++11 feature completely. This feature isn't supported on MSVC2015 due to lack of Expression SFINAE. See https://github.com/msgpack/msgpack-c/issues/343#issuecomment-131654386.
+
 ### enums
 
 When you want to adapt enum or enum class to msgpack, use MSGPACK_ADD_ENUM macro.
