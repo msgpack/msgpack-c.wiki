@@ -1,5 +1,5 @@
 * [Home](Home)
-  * v1.1.x
+  * v1.1.x or later
     * [msgpack-c](v1_1_cpp_overview)
       * [configure](v1_1_cpp_configure)
       * [pack](v1_1_cpp_packer)
