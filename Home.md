@@ -43,6 +43,15 @@ All you need to do is:
 * replace msgpack_fwd.hpp with msgpack.hpp
 * Update [non-intrusive adaptation](v1_1_cpp_adaptor#non-intrusive-approach) codes if you have them.
 
+## Migration from 0.5.x -> 1.1.x
+
+Major change: RAW family on 0.5.x can contain any binary data in the old spec. One user uses it to contain strings, another user uses it to contain binary data. In the 1.x spec, BIN family can contain any binary data. STR family can contain utf8 strings. You can choose appropriate one for your purpose.
+
+This is new spec https://github.com/msgpack/msgpack/blob/master/spec.md
+and this is old spec https://github.com/msgpack/msgpack/blob/master/spec-old.md
+
+More information in these links:
+- https://github.com/msgpack/msgpack-c/issues/298
 
 ## Discussion about this upgrade
 See:
