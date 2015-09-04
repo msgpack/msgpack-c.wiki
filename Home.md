@@ -1,9 +1,13 @@
 # Welcome to the msgpack-c wiki!
 
-* [msgpack-c version 1.1.x](v1_1_cpp_overview) Current version
+* [msgpack-c version 1.2.x](v1_1_cpp_overview) Current version
+* [msgpack-c version 1.1.x](v1_1_cpp_overview) 
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+## 09/04/2015
+msgpack-c 1.2.0 has been released!
+https://github.com/msgpack/msgpack-c/releases/tag/cpp-1.2.0
 ## 08/17/2015
 C++11 features are supported on MSVC2015 by default. When you define MSGPACK_USE_CPP03, msgpack-c works as C++03 mode. [non default constructible class support](v1_1_cpp_adaptor#non-default-constructible-class-support-c11-only) does NOT work on MSVC2015 due to lack of Expression SFINAE support. See https://github.com/msgpack/msgpack-c/issues/343#issuecomment-131654386
 
