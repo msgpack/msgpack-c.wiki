@@ -8,37 +8,40 @@ See [conversion](v1_1_cpp_object#conversion).
 
 msgpack-c provides predefined adaptors for C++ primitive types and standard libraries.
 
-| C++ type          | msgpack::object type        |
-|:----------------- |:--------------------------- |
-| bool              | bool                        |
-| char*             | str                         |
-| std::deque        | array                       |
-| char              | positive/negative integer   |
-| signed ints *1    | positive/negative integer   |
-| unsigned ints *2  | positive integer            |
-| std::list         | array                       |
-| std::map          | array                       |
-| std::pair         | array                       |
-| std::set          | array                       |
-| std::string       | str                         |
-| std::vector       | array                       |
-| std::vector&lt;char&gt; | bin                         |
+| C++ type          | msgpack::object type        |note|
+|:----------------- |:--------------------------- |:---|
+| bool              | bool                        |    |
+| char*             | str                         |    |
+| std::deque        | array                       |    |
+| char              | positive/negative integer   |    |
+| signed ints *1    | positive/negative integer   |    |
+| unsigned ints *2  | positive integer            |    |
+| std::list         | array                       |    |
+| std::map          | array                       |    |
+| std::pair         | array                       |    |
+| std::set          | array                       |    |
+| std::string       | str                         |    |
+| std::vector       | array                       |    |
+| std::vector&lt;char&gt; | bin                   |    |
+| std::vector&lt;char&gt; | bin                   |since 1.2.0|
 
-| C++11 type         | msgpack::object type        |
-|:------------------ |:--------------------------- |
-| std::array         | array                       |
-| std::array&lt;char&gt;   | bin                         |
-| std::forward_list  | array                       |
-| std::tuple         | array                       |
-| std::array         | array                       |
-| std::unordered_map | array                       |
-| std::unordered_set | array                       |
+| C++11 type         | msgpack::object type        |note|
+|:------------------ |:--------------------------- |:---|
+| std::array         | array                       |    |
+| std::array&lt;char&gt;   | bin                   |    |
+| std::array&lt;unsigned char&gt;   | bin          |since 1.2.0|
+| std::forward_list  | array                       ||
+| std::tuple         | array                       ||
+| std::unordered_map | array                       ||
+| std::unordered_set | array                       ||
+| std::unique_ptr   | depends on template type |since 1.2.0|
+| std::shared_ptr   | depends on template type |since 1.2.0|
 
-| boost type         | msgpack::object type        |
-|:------------------ |:--------------------------- |
-| string_ref         | str                         |
-| optional           | depends on optional type    |
-| fusion sequence    | array                       |
+| boost type         | msgpack::object type        |note|
+|:------------------ |:--------------------------- |:---|
+| string_ref         | str                         |since 1.2.0|
+| optional           | depends on optional type    |since 1.2.0|
+| fusion sequence    | array                       |since 1.2.0|
 
 When you use the adaptors for boost containers, you need to define MSGPACK_USE_BOOST.
 
@@ -62,11 +65,11 @@ https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor
 #### intrusive approach
 When you want to adapt your class to msgpack, use MSGPACK_DEFINE macro.
 
-| macro                | msgpack::object type        |
-|:-------------------- |:--------------------------- |
-| MSGPACK_DEFINE       | array or map *3             |
-| MSGPACK_DEFINE_ARRAY | array                       |
-| MSGPACK_DEFINE_MAP   | map                         |
+| macro                | msgpack::object type        |note|
+|:-------------------- |:--------------------------- |:---|
+| MSGPACK_DEFINE       | array or map *3             |    |
+| MSGPACK_DEFINE_ARRAY | array                       |since 1.2.0|
+| MSGPACK_DEFINE_MAP   | map                         |since 1.2.0|
 
 *3 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is adapted to array, otherwise adapted to map.
 
@@ -269,7 +272,7 @@ struct object_with_zone<my_class> {
 
 https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_non_intrusive.cpp
 
-#### non default constructible class support (C++11 only)
+#### non default constructible class support (C++11 only, since 1.2.0)
 You might want to convert to a class that doesn't have default constructor from a msgpack::object. In order to do that, you can use 'as' class template specialization.
 
 Here is a non default constructible class:
