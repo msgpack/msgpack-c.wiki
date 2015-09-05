@@ -1,11 +1,11 @@
 # configuration
 
-## MSGPACK_USE_BOOST
+## MSGPACK_USE_BOOST (since 1.2.0)
 Default value: not defined
 msgpack-c supports boost containers. See https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor/boost
 When you use these adaptors, you need to define MSGPACK_USE_BOOST. The adaptors requires the Boost Libraries.
 
-## MSGPACK_USE_DEFINE_MAP
+## MSGPACK_USE_DEFINE_MAP (since 1.2.0)
 
 Default value: not defined
 
