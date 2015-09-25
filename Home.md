@@ -5,6 +5,9 @@
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+## 09/25/2015
+Wandbox started supporting msgpack-c in C++. Wandbox is one of online compilers. You can test msgpack-c quickly with it. See http://melpon.org/wandbox/permlink/PFxMVm4fktSgrurg
+
 ## 09/04/2015
 msgpack-c 1.2.0 has been released!
 https://github.com/msgpack/msgpack-c/releases/tag/cpp-1.2.0
