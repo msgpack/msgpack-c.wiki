@@ -1,5 +1,7 @@
 # msgpack-c C version users guide
 
+`This document is under construction.`
+
 ## How to use
 Include msgpack.hpp header file.
 ```C
@@ -21,6 +23,8 @@ msgpack_packer_init(&pk, &sbuf, msgpack_sbuffer_write); /* initialize packer */
 ### Buffers
 The buffers store packed byte data. The buffers are used by packer. msgpack-c provides four buffers. [sbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h), [fbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/fbuffer.h), [zbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/zbuffer.h), and [vrefbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/vrefbuffer.h).
 
+`sbuffer` is a simple memory buffer. It uses `malloc`, `realloc`, and `free`. `fbuffer` is a file buffer. It uses FILE structure in C standard library. `zbuffer` is a compressing buffer using zlib. So packed data is compressed. `vrefbuffer` is an iovec based buffer. So packed data is stored as iovec.
+
 #### Initialize, Destroy, and Write
 All buffers have at least three functions. Initialize, Destroy, and Write.
 
@@ -32,3 +36,9 @@ All buffers have at least three functions. Initialize, Destroy, and Write.
 |fbuffer|fopen|fclose|[msgpack_fbuffer_write](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/fbuffer.h#L34)|
 
 When you initialize packer, you pass a pointer to the buffer as the second argument, and pass write function pointer as the third argument. Packer calls the write function through the pointer internally.
+
+The buffers have additional buffer specific functions. Please check the source code. 
+
+### Packer
+
+
