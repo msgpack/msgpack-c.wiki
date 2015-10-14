@@ -27,8 +27,8 @@ All buffers have at least three functions. Initialize, Destroy, and Write.
 |Buffer|Initialize|Destroy|Write|
 |---|---|---|---|
 |sbuffer|[msgpack_sbuffer_init](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h#L41)|[msgpack_sbuffer_destroy](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h#L46)|[msgpack_sbuffer_write](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h#L67)|
-|zbuffer|msgpack_zbuffer_init|msgpack_zbuffer_destroy|msgpack_zbuffer_write|
-|vrefbuffer|msgpack_vrefbuffer_init|msgpack_vrefbuffer_destroy|msgpack_vrefbuffer_write|
-|fbuffer|fopen|fclose|msgpack_fbuffer_write|
+|zbuffer|[msgpack_zbuffer_init](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/zbuffer.h#L47)|[msgpack_zbuffer_destroy](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/zbuffer.h#L49)|[msgpack_zbuffer_write](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/zbuffer.h#L68)|
+|vrefbuffer|[msgpack_vrefbuffer_init](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/vrefbuffer.h#L74)|[msgpack_vrefbuffer_destroy](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/vrefbuffer.h#L77)|[msgpack_vrefbuffer_write](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/vrefbuffer.h#L82)|
+|fbuffer|fopen|fclose|[msgpack_fbuffer_write](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/fbuffer.h#L34)|
 
 When you initialize packer, you pass a pointer to the buffer as the second argument, and pass write function pointer as the third argument. Packer calls the write function through the pointer internally.
