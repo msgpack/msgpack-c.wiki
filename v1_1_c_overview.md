@@ -110,3 +110,5 @@ int msgpack_pack_object(msgpack_packer* pk, msgpack_object d);
 ```
 
 Those functions are corresponding to [msgpack format](https://github.com/msgpack/msgpack/blob/master/spec.md)
+
+To pack STR, RAW(v4 format), BIN, and EXT, call `msgpack_pack_[str|v4raw|bin|ext]` to provide a size and then call `msgpack_pack_[str|v4raw|bin|ext]_body` to provide a payload. To pack ARRAY, call `msgpack_pack_array` to provide the number of elements and then call any `msgpack_pack_*` functions the number times. To pack MAP, call `msgpack_pack_map` to provide the number of elements and then call any `msgpack_pack_*` functions the number*2 times (key and value).
