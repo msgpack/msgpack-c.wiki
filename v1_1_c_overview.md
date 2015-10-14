@@ -26,7 +26,7 @@ All buffers have at least three functions. Initialize, Destroy, and Write.
 
 |Buffer|Initialize|Destroy|Write|
 |---|---|---|---|
-|sbuffer|[msgpack_sbuffer_init](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h#L41)|msgpack_sbuffer_destroy|msgpack_sbuffer_write|
+|sbuffer|[msgpack_sbuffer_init](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h#L41)|[msgpack_sbuffer_destroy](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h#L46)|[msgpack_sbuffer_write](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h#L67)|
 |zbuffer|msgpack_zbuffer_init|msgpack_zbuffer_destroy|msgpack_zbuffer_write|
 |vrefbuffer|msgpack_vrefbuffer_init|msgpack_vrefbuffer_destroy|msgpack_vrefbuffer_write|
 |fbuffer|fopen|fclose|msgpack_fbuffer_write|
