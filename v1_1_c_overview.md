@@ -19,4 +19,13 @@ msgpack_packer_init(&pk, &sbuf, msgpack_sbuffer_write); /* initialize packer */
 ```
 
 ### Buffers
-The buffers store packed byte data. msgpack-c provides four buffers. `sbuffer`, `fbuffer`, `zbuffer`, and `vrefbuffer`.
+The buffers store packed byte data. msgpack-c provides four buffers. [sbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/sbuffer.h), [fbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/fbuffer.h), [zbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/zbuffer.h), and [vrefbuffer](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/vrefbuffer.h).
+
+#### Initialize and Destroy
+|Buffer|Initialize|Destroy|
+|---|---|---|
+|sbuffer|msgpack_sbuffer_init|msgpack_sbuffer_destroy|
+|zbuffer|msgpack_zbuffer_init|msgpack_zbuffer_destroy|
+|vrefbuffer|msgpack_vrefbuffer_init|msgpack_vrefbuffer_destroy|
+|fbuffer|fopen|fclose|
+
