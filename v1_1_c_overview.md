@@ -3,9 +3,9 @@
 `This document is under construction.`
 
 ## How to use
-Include msgpack.hpp header file.
+Include msgpack.h header file.
 ```C
-#include <msgpack.hpp>
+#include <msgpack.h>
 ```
 Link msgpack library.
 When you use UNIX, the library name is `libmsgpack.a`. When you use Windows, the library name is `msgpack.lib` for static link and `msgpack_import.lib` for dynamic link.
