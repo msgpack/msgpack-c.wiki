@@ -243,10 +243,11 @@ msgpack_unpack_return
 msgpack_unpack(const char* data, size_t len, size_t* off,
                msgpack_zone* result_zone, msgpack_object* result);
 ```
-If msgpack data contains STR, BIN, or EXT, unpacked msgpack_object refer to msgpack data buffer. You need to keep the lifetime of the buffer during you use unpacked msgpack_object. Also you need to keep zone's lifetime. It's pretty complecated, so I recommend to use msgpack_unpack_next() or msgpack_unpacker instead of unpack functions.
+If msgpack data contains STR, BIN, or EXT, unpacked msgpack_object refer to msgpack data buffer. You need to keep the lifetime of the buffer during you use unpacked msgpack_object. Also you need to keep zone's lifetime. It's pretty complecated, so I recommend to use msgpack_unpack_next() or msgpack_unpacker instead of msgpack_unpack().
 
 
 msgpack_unpack() and msgpack_unpack_next() return msgpack_unpacked. The meaning of msgpack_unpacked_return is as follows:
+
 |return code|meaning|
 |----|----|
 |MSGPACK_UNPACK_SUCCESS|Successfully unpacked. No extra bytes.|
