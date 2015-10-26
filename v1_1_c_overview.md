@@ -114,3 +114,99 @@ Those functions are corresponding to [msgpack format](https://github.com/msgpack
 To pack STR, RAW(v4 format), BIN, and EXT, call `msgpack_pack_[str|v4raw|bin|ext]` to provide a size and then call `msgpack_pack_[str|v4raw|bin|ext]_body` to provide a payload. To pack ARRAY, call `msgpack_pack_array` to provide the number of elements and then call any `msgpack_pack_*` functions the number times. To pack MAP, call `msgpack_pack_map` to provide the number of elements and then call any `msgpack_pack_*` functions the number*2 times (key and value).
 
 When you use packer as value (not pointer), you don't need to call destroy function. Be careful that [msgpack_packer_free](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/pack.h#L53) is not a destroy function for a packer as value. It is for [msgpack_packer_new](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/pack.h#L52). If you want to create a packer on heap, call `msgpack_packer_new` to create a packer and `msgpack_packer_free` to destroy(free) the packer.
+
+### Unpack
+
+#### Using unpacker
+When you unpack message pack format data, use msgpack_unpacker. When you use msgpack_unpacker on the stack, use msgpack_unpacker_init() and msgpack_unpacker_destroy() as follows:
+
+```C
+/* unpacker on the stack */
+msgpack_unpacker unp;
+
+/* Initialize the unpacker. 100 means initial buffer size. */
+/* It can expand later. */
+bool result = msgpack_unpacker_init(&unp, 100);
+/* If memory allocation is failed, result is false, else result is true. */
+if (result) {
+    /* Do unpacking */
+}
+msgpack_unpacker_destroy(&unp);
+```
+
+When you use msgpack_unpacker on the heap, use msgpack_unpacker_new() and msgpack_unpacker_free() as follows:
+
+```C
+/* unpacker on the stack */
+msgpack_unpacker* unp = msgpack_unpacker_new(100);
+if (unp) {
+    /* Do unpacking */
+}
+msgpack_unpacker_free(unp);
+```
+
+Here is declaration of the functions above:
+```C
+bool msgpack_unpacker_init(msgpack_unpacker* mpac, size_t initial_buffer_size);
+void msgpack_unpacker_destroy(msgpack_unpacker* mpac);
+
+msgpack_unpacker* msgpack_unpacker_new(size_t initial_buffer_size);
+void msgpack_unpacker_free(msgpack_unpacker* mpac);
+```
+
+After initializing msgpack_unpacker, do unpacking process. I assume that `unp` is on the stack in the following codes.
+
+First, check the msgpack_unpacker's buffer capacity. Let's say request_size is the size you need. You can check the buffer size and expand it if the buffer size is not enough.
+
+```C
+    if (msgpack_unpacker_buffer_capacity(&unp) < request_size) {
+        bool result = msgpack_unpacker_reserve_buffer(&unp, request_size);
+        if (!result) {
+            /* Memory allocation error. */
+        }
+}
+```
+
+Now, msgpack_unpacker has enough buffer size. You can get buffer pointer using msgpack_unpacker_buffer(). And then, write the data to the buffer.
+
+```C
+    memcpy(msgpack_unpacker_buffer(&unp), data, request_size);
+```
+
+The number of writing bytes is might not always equal to reqest_size. See https://github.com/msgpack/msgpack-c/blob/master/example/c/lib_buffer_unpack.c.
+
+After writing, you need to notify the number of wrote bytes to msgpack_unpacker using msgpack_unpacker_buffer_consumed().
+
+```C
+    msgpack_unpacker_buffer_consumed(&unp, request_size);
+```
+
+Now, msgpack_unpacker is ready to unpack.
+
+```C
+    {
+        msgpack_unpacked und;
+        msgpack_unpacked_return ret;
+        msgpack_unpacked_init(&und);
+        ret = msgpack_unpack_next(&unp, &upd);
+        if (ret == MSGPACK_UNPACK_SUCCESS) {
+        }
+    }
+```
+
+#### Using unpack function
+This function is obsolete. Unfortunately, some of examples still uses the function...
+```C
+msgpack_unpack_return
+msgpack_unpack(const char* data, size_t len, size_t* off,
+               msgpack_zone* result_zone, msgpack_object* result);
+```
+
+#### Zone
+Zone is a kind of memory pool. Zone is used by unpack function and unpacker. msgpack_object is allocated on the zone. When you use an unpacker, you don't need to care about zone. Zone is generated and managed by the unpacker.
+
+```C
+bool msgpack_zone_init(msgpack_zone* zone, size_t chunk_size);
+```
+
+
