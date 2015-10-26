@@ -164,7 +164,7 @@ First, check the msgpack_unpacker's buffer capacity. Let's say request_size is t
         if (!result) {
             /* Memory allocation error. */
         }
-}
+    }
 ```
 
 Now, msgpack_unpacker has enough buffer size. You can get buffer pointer using msgpack_unpacker_buffer(). And then, write the data to the buffer.
@@ -181,7 +181,7 @@ After writing, you need to notify the number of wrote bytes to msgpack_unpacker 
     msgpack_unpacker_buffer_consumed(&unp, request_size);
 ```
 
-Now, msgpack_unpacker is ready to unpack.
+Now, msgpack_unpacker is ready to unpack. An unpacked object is stored in msgpack_unpacked. You need to initialize it using msgpack_unpacked_init(). Then, call msgpack_unpack_next().
 
 ```C
     {
@@ -189,10 +189,54 @@ Now, msgpack_unpacker is ready to unpack.
         msgpack_unpacked_return ret;
         msgpack_unpacked_init(&und);
         ret = msgpack_unpack_next(&unp, &upd);
-        if (ret == MSGPACK_UNPACK_SUCCESS) {
+        switch(ret) {
+        case MSGPACK_UNPACK_SUCCESS:
+            {
+                msgpack_object obj = ret.data;
+                /* Extract msgpack_object and use it. */
+            }
+            break;
+        case MSGPACK_UNPACK_EXTRA_BYTES:
+            {
+                msgpack_object obj = ret.data;
+                /* Extract msgpack_object and use it. */
+
+                /* call msgpack_unpack_next(&unp, &upd) again */
+                /* it is usually in the loop. */
+            }
+            break;
+        case MSGPACK_UNPACK_CONTINUE:
+            /* cheking capacity, reserve buffer, copy additional data to the buffer, */
+            /* notify consumed buffer size, then call msgpack_unpack_next(&unp, &upd) again */
+            break;
+        case MSGPACK_UNPACK_PARSE_ERROR:
+            /* Error process */
+            break;
         }
     }
 ```
+
+The meaning of msgpack_unpacked_return is as follows:
+
+|return code|meaning|
+|----|----|
+|MSGPACK_UNPACK_SUCCESS|Successfully unpacked. No extra bytes.|
+|MSGPACK_UNPACK_EXTRA_BYTES|Successfully unpacked. There are extra bytes.|
+|MSGPACK_UNPACK_CONTINUE|msgpack format data is incomplete. You need to provide additional bytes.|
+|MSGPACK_UNPACK_PARSE_ERROR|msgpack format data is invalid.|
+
+If msgpack_unpacked_return is MSGPACK_UNPACK_SUCCESS or MSGPACK_UNPACK_EXTRA_BYTES, msgpack_unpacked has unpacked msgpack_object. It is set as the member variable named `data`.
+
+After unpacked, you need to destroy msgpack_unpacked using msgpack_unpacked_destroy().
+
+```C
+    msgpack_unpacked_destroy(&und);
+```
+
+You don't need to call msgpack_unpack_destroy() between calling msgpack_unpack_next(), because msgpack_unpack_next() calls msgpack_unpack_destroy() internally. This means the msgpack_object's life time would be over the next msgpack_unpack_next() is called. If you want to extend the lifetime of msgpack_object, you need to call msgpack_unpacker_release_zone() and manage returned msgpack_zone.
+
+Here is the memory model of msgpack_unpacked:
+![unpacker behavior](v1_1_fig_unpacker.png)
 
 #### Using unpack function
 This function is obsolete. Unfortunately, some of examples still uses the function...
@@ -202,11 +246,13 @@ msgpack_unpack(const char* data, size_t len, size_t* off,
                msgpack_zone* result_zone, msgpack_object* result);
 ```
 
+If msgpack data contains STR, BIN, or EXT, unpacked msgpack_object refer to msgpack data buffer.
+
 #### Zone
-Zone is a kind of memory pool. Zone is used by unpack function and unpacker. msgpack_object is allocated on the zone. When you use an unpacker, you don't need to care about zone. Zone is generated and managed by the unpacker.
+Zone is a kind of memory pool. Zone is used by unpacker and msgpack_unpack() (obsolete). msgpack_object is allocated on the zone. When you use an unpacker, you don't need to care about zone except you call msgpack_unpacker_release_zone(). Zone is generated and managed by the unpacker. When you call msgpack_unpacker_release_zone(), you get a pointer of the zone as the return value. To destroy the zone, you need to call msgpack_zone_destroy() when the object allocated on the zone is no longer used.
 
 ```C
-bool msgpack_zone_init(msgpack_zone* zone, size_t chunk_size);
+void msgpack_zone_destroy(msgpack_zone* zone);
 ```
 
 
