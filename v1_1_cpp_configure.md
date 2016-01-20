@@ -11,6 +11,9 @@ Default value: not defined
 
 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is an alias of MSGPACK_DEFINE_MAP and MSGPACK_BASE is an alias of MSGPACK_BASE_MAP. If you doesn't defined, MSGPACK_DEFINE is an alias of MSGPACK_DEFINE_ARRAY and MSGPACK_BASE is an alias of MSGPACK_BASE_ARRAY. See [intrusive approach](v1_1_cpp_adaptor#intrusive-approach).
 
+## MSGPACK_USE_LEGACY_NIL (since 1.4.0)
+`msgpack::type::nil` is replaced with `msgpack::type::nil_t` to avoid conflict by #408. `nil` is defined by system on some environment. See #368 and #406. You need to replace `msgpack::type::nil` with `msgpack::type::nil_t` in your codes. However, you might want to continue to use nil. If `MSGPACK_USE_LEGACY_NIL` is defined, `msgpack::type::nil` is defined as the typedef of `msgpack::type::nil_t`.
+
 ## MSGPACK_USE_LEGACY_NAME_AS_FLOAT
 
 Default value: not defined
