@@ -1,10 +1,15 @@
 # Welcome to the msgpack-c wiki!
 
 * [msgpack-c version 1.2.x](v1_1_cpp_overview) Current version
-* [msgpack-c version 1.1.x](v1_1_cpp_overview) 
+* [msgpack-c version 1.1.x](v1_1_cpp_overview)
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+## 11/22/2015
+msgpack-c 1.3.0 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-1.3.0
+
+The license of msgpack-c is changed to oost Software License, Version 1.0. See [#377](https://github.com/msgpack/msgpack-c/issues/377).
+
 ## 09/25/2015
 Wandbox started supporting msgpack-c in C++. Wandbox is one of online compilers. You can test msgpack-c quickly with it. See http://melpon.org/wandbox/permlink/PFxMVm4fktSgrurg
 
