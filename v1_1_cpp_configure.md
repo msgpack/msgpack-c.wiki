@@ -15,10 +15,13 @@ When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is an alias of MSGPACK_DE
 
 Default value: not defined
 
-`msgpack::type::nil` is replaced with `msgpack::type::nil_t` to avoid conflict by [#408](https://github.com/msgpack/msgpack-c/pull/408). `nil` is defined by system on some environment. See #[368](https://github.com/msgpack/msgpack-c/pull/368) and [#406](https://github.com/msgpack/msgpack-c/pull/406). You need to replace `msgpack::type::nil` with `msgpack::type::nil_t` in your codes. However, you might want to continue to use nil. If `MSGPACK_DISABLE_LEGACY_NIL` is NOT defined, `msgpack::type::nil` is defined as the typedef of `msgpack::type::nil_t`.
+`msgpack::type::nil` is replaced with `msgpack::type::nil_t` to avoid conflict by [#408](https://github.com/msgpack/msgpack-c/pull/408). `nil` is defined by system on some environment. See #[368](https://github.com/msgpack/msgpack-c/pull/368) and [#406](https://github.com/msgpack/msgpack-c/pull/406). You need to replace `msgpack::type::nil` with `msgpack::type::nil_t` in your codes. However, you might want to continue to use nil. If `MSGPACK_DISABLE_LEGACY_NIL` is NOT defined, `msgpack::type::nil` is defined as the typedef of `msgpack::type::nil_t`. However, `msgpack::type::nil` is obsolete. It will be removed in the version 2.0.0. Please define `MSGPACK_DISABLE_LEGACY_NIL` to prepare the version 2.0.0.
 
-## MSGPACK_USE_LEGACY_CONVERT (since 1.4.0)
-`msgpack::object::convert(T*)` is removed to solve #399. You need to use `msgpack::object::convert(T&)`. If MSGPACK_USE_LEGACY_CONVERT, `msgpack::object::convert(T*)` is still defined. MSGPACK_USE_LEGACY_CONVERT will remove on version 1.5.0. Please update your code as follows:
+## MSGPACK_DISABLE_LEGACY_CONVERT (since 1.4.0)
+
+Default value: not defined
+
+`msgpack::object::convert(T*)` is removed to solve [#399](https://github.com/msgpack/msgpack-c/issues/399). You need to use `msgpack::object::convert(T&)`. If `MSGPACK_DISABLE_LEGACY_CONVERT` is NOT defined, `msgpack::object::convert(T*)` is removed. `msgpack::object::convert(T*)` is obsolete. It will be removed in the version 2.0.0. Please define `MSGPACK_DISABLE_LEGACY_CONVERT` to prepare the version 2.0.0 and update your code as follows:
 
 Replace
 
