@@ -8,7 +8,7 @@ Include msgpack.h header file.
 #include <msgpack.h>
 ```
 Link msgpack library.
-When you use UNIX, the library name is `libmsgpack.a`. When you use Windows, the library name is `msgpack.lib` for static link and `msgpack_import.lib` for dynamic link.
+When you use UNIX, the library name is `libmsgpackc.a`. When you use Windows, the library name is `msgpackc.lib` for static link and `msgpackc_import.lib` for dynamic link.
 
 ## Packing
 When you pack your data, use buffers and a packer.
@@ -37,7 +37,7 @@ All buffers have at least three functions. Initialize, Destroy, and Write.
 
 When you initialize packer, you pass a pointer to the buffer as the second argument, and pass write function pointer as the third argument. Packer calls the write function through the pointer internally.
 
-The buffers have additional buffer specific functions. Please check the source code. 
+The buffers have additional buffer specific functions. Please check the source code.
 
 ### Packer
 Packer provides packing mechanism. Packer requires a buffer. In order to use packer, call msgpack_packer_init() as follows:
