@@ -5,6 +5,11 @@
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+## 01/22/2016
+msgpack-c 1.4.0 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-1.4.0
+
+The C++ version of libraries, e.g.) `libmsgpack.a` and `libmsgpack.so` on linux, are no longer generated. The C++ parts of msgpack-c is a header only library since 1.0.0. So there is no reason to generate and link them. They are used to provided the same contents as the C version of libraries, e.g.) `libmsgpackc.a` and `libmsgpackc.so on linux. If you use the C version of msgpack-c, link the C version of libraries NOT removed C++ version.
+
 ## 11/22/2015
 msgpack-c 1.3.0 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-1.3.0
 
