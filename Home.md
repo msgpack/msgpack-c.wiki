@@ -1,6 +1,7 @@
 # Welcome to the msgpack-c wiki!
 
-* [msgpack-c version 1.4.x](v1_1_cpp_overview) Current version
+* [msgpack-c version 2.0.0](v2_0_cpp_overview) master branch (under development)
+* [msgpack-c version 1.4.1](v1_1_cpp_overview) Current release
 * [msgpack-c version 1.3.x](v1_1_cpp_overview)
 * [msgpack-c version 1.2.x](v1_1_cpp_overview)
 * [msgpack-c version 1.1.x](v1_1_cpp_overview)
