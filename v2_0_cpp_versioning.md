@@ -5,19 +5,21 @@ msgpack-c have introduced API versioning mechanism.
 ## Macros
 
 ### MSGPACK_DEFAULT_API_VERSION
-MSGPACK_DEFAULT_API_VERSION means the default version of msgpack-c API. The current value is 1.
+MSGPACK_DEFAULT_API_VERSION means the default version of msgpack-c API. The current value is 2.
 
 ```C++
 #if !defined(MSGPACK_DEFAULT_API_VERSION)
-#define MSGPACK_DEFAULT_API_VERSION 1
+#define MSGPACK_DEFAULT_API_VERSION 2
 #endif
 ```
 
 When you want to set MSGPACK_API_VERSION explicitly, give the macro value as follows:
 
 ```
-g++ -DMSGPACK_API_VERSION=2
+g++ -DMSGPACK_API_VERSION=1
 ```
+
+If you set MSGPACK_API_VERSION to 1, the API is compatible to version [1.4.x](v1_1_cpp_overview).
 
 ### MSGPACK_DEFAULT_API_NS
 
@@ -45,16 +47,16 @@ MSGPACK_API_VERSION_NAMESPACE(v2) {
 
 The macro is expanded to namespace. If the given namespace name is same as MSGPACK_DEFAULT_API_NS, the macro is expanded as follows:
 
-In the case MSGPACK_DEFAULT_API_NS == v1
+In the case MSGPACK_DEFAULT_API_NS == v2
 
 C++11
 
 ```C++
-inline namespace v1 {
+namespace v1 {
    // ...
 }
 
-namespace v2 {
+inline namespace v2 {
    // ...
 }
 ```
@@ -62,11 +64,11 @@ namespace v2 {
 C++03
 
 ```C++
-namespace v1{}; using namespace v1; namespace v1 {
+namespace v1 {
    // ...
 }
 
-namespace v2 {
+namespace v2{}; using namespace v2; namespace v2 {
    // ...
 }
 ```
