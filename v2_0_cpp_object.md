@@ -12,15 +12,15 @@ When the type of msgpack::object is str, bin, or ext, the msgpack::object might 
 
 ![ObjectMemory](v2_0_fig_object2.png)
 
-When you use msgpack::unpacker, msgpack::unpacked manages all allocated memories. Treat msgpack::unpacked as a smart pointer.
+When you use msgpack::unpacker, msgpack::object_handle manages all allocated memories. Treat msgpack::object_handle as a smart pointer.
 
-When you use msgpack::unpack() function without unpack_referenc_func, msgpack::unpacked manages all allocated memories. If you give a custom unpack_referenc_func that returns true, you need to keep the lifetime of the data that you passed to msgpack::unpack() while the unpacked msgpack::unpacked exists.
+When you use msgpack::unpack() function without unpack_referenc_func, msgpack::object_handle manages all allocated memories. If you give a custom unpack_referenc_func that returns true, you need to keep the lifetime of the data that you passed to msgpack::unpack() while the unpacked msgpack::object_handle exists.
 
 ## Conversion
 
 ![Conversion](v2_0_fig_t_obj_bytes.png)
 
-When you unpack msgpack format data, you get msgpack::object from msgpack::unpacked. Then you get various types values from msgpack::object. If you want to convert to custom types from msgpack::object, see [adaptor](v2_0_cpp_adaptor#convert).
+When you unpack msgpack format data, you get msgpack::object from msgpack::object_handle. Then you get various types values from msgpack::object. If you want to convert to custom types from msgpack::object, see [adaptor](v2_0_cpp_adaptor#convert).
 
 You can create a msgpack::object from a various type value using the following constructor. If you want to create a msgpack::object from a custom type, see https://github.com/redboltz/msgpack-c/wiki/v2_0_cpp_adaptor#object and https://github.com/redboltz/msgpack-c/wiki/v2_0_cpp_adaptor#object_with_zone
 
@@ -36,4 +36,3 @@ msgpack::object obj(msgpack::type::raw_ref(data, size), zone);
 ```
 
 The data is NOT copied to the zone.
-

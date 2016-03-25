@@ -53,7 +53,7 @@ void foo() {
 
 You can also get msgpack::zone from msgpack::unpacked using zone(). That is for advanced use cases. In typical use cases, using msgpack::unpacked and get msgpack::object from that is good enough.
 
-When you want to control a buffer memory precisely, unpacked::reference() is useful. After unpacking, unpacked::reference() returns true if unpacked msgpack::object references to a buffer, otherwise returns false. When you call unpack(), the buffer is the argument that you pass. When you call unpacker::next(), the buffer is unpacker's internal buffer.
+When you want to control a buffer memory precisely, parameter `referenced` is useful. After unpacking, `referenced` returns true if unpacked msgpack::object references to a buffer, otherwise `referenced` is false. When you call unpack(), the buffer is the argument that you pass. When you call unpacker::next(), the buffer is unpacker's internal buffer.
 
 ## Client controls a buffer
 
