@@ -8,6 +8,7 @@
       * [adaptor](v2_0_cpp_adaptor)
       * [API versioning](v2_0_cpp_versioning)
     * [msgpack-c (C)](v2_0_c_overview)
+    * [API reference](http://c.msgpack.org/)
   * v1.1.x - v1.4.x
     * [msgpack-c (C++)](v1_1_cpp_overview)
       * [configure](v1_1_cpp_configure)
