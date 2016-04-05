@@ -8,6 +8,10 @@
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+
+## 04/05/2016
+msgpack-c API reference is published (not complete) http://c.msgpack.org/
+
 ## 03/06/2016
 msgpack-c 1.4.1 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-1.4.1
 
