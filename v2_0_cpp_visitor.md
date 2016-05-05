@@ -104,7 +104,7 @@ The member functions named `visit_xxx()` are visitors for leaf elements. `start_
 
 ## Example
 
-Here is an example that coverts msgpack formatted bytes to JSON:
+Here is an example that coverts msgpack formatted bytes to JSON like structure (I omit string escape because that is no a point I want to demonstrate):
 
 ```C++
 struct json_visitor : msgpack::v2::null_visitor {
@@ -126,12 +126,6 @@ struct json_visitor : msgpack::v2::null_visitor {
         return true;
     }
     bool visit_negative_integer(int64_t v) {
-        std::stringstream ss;
-        ss << v;
-        m_s += ss.str();
-        return true;
-    }
-    bool visit_float(double v) {
         std::stringstream ss;
         ss << v;
         m_s += ss.str();
@@ -162,7 +156,12 @@ struct json_visitor : msgpack::v2::null_visitor {
         m_s += ":";
         return true;
     }
+    bool end_map_value() {
+        m_s += ",";
+        return true;
+    }
     bool end_map() {
+        m_s.erase(m_s.size() - 1, 1); // remove the last ','
         m_s += "}";
         return true;
     }
