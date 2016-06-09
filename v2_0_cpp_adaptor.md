@@ -219,9 +219,19 @@ Example:
 ```C++
 #include <msgpack.hpp>
 
-struct your_class {
-    int a;
-    std::string b;
+class my_class {
+public:
+    my_class() {} // When you want to convert from msgpack::object to my_class
+                  // using msgpack::object::as fucntion template,
+                  // my_class should be default constractible.
+    my_class(std::string const& name, int age):name_(name), age_(age) {}
+
+    // my_class should provide getters for the data members you want to pack.
+    std::string const& get_name() const { return name_; }
+    int get_age() const { return age_; }
+private:
+    std::string name_;
+    int age_;
 };
 
 namespace msgpack {
