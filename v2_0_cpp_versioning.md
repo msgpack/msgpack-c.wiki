@@ -72,3 +72,7 @@ namespace v2{}; using namespace v2; namespace v2 {
    // ...
 }
 ```
+
+### MSGPACK_NULLPTR
+
+If compiler setting is C++/CLI, then MSGPACK_NULLPTR is defined as __nullptr, otherwise nullptr. msgpack-c supports standard C++, C++/CLI is not a standard C++, but we support is as much as we can do. When you write a pull request, plase use MSGPACK_NULLPTR as null pointer.
