@@ -27,42 +27,7 @@ g++ -std=c++11 -Ipath_to_msgpack-c/include your_program.cpp
 
 ## Test and Install
 
-### Using autotools
-
-#### Configure
-
-```
-cd msgpack-c ./bootstrap ./configure
-```
-
-If you want to test C++11 support, execute
-
-```
-./configure CXXFLAGS="-std=c++11"
-```
-
-
-#### Build libraries for C.
-
-```
-make
-```
-
-#### Build and execute tests.
-
-```
-make check
-```
-
-#### Install
-
-```
-sudo make install
-```
-
-### Using cmake
-
-#### Configure
+### Configure
 ```
 cmake .
 ```
@@ -72,19 +37,19 @@ If you want to test C++11 support, execute
 cmake -DMSGPACK_CXX11=ON .
 ```
 
-#### Build libraries for C and tests.
+### Build libraries for C and tests.
 
 ```
 make
 ```
 
-#### Execute tests.
+### Execute tests.
 
 ```
 make test
 ```
 
-#### Install
+### Install
 
 ```
 sudo make install
