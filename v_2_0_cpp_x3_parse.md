@@ -69,4 +69,29 @@ See an [example](https://github.com/redboltz/msgpack-c/blob/x3_parse/example/x3/
 
 ## Stream parse/unpack
 
+The iterator based parse/unpack function can be used for stream parsing/unpacking.
+See https://github.com/redboltz/msgpack-c/blob/x3_parse/example/x3/stream_unpack.cpp.
+
+The client connects to the server. And then sends msgpack formatted data 5bytes each sending. The server unpacks the data.
+
+Here is the unpacking code:
+https://github.com/redboltz/msgpack-c/blob/x3_parse/example/x3/stream_unpack.cpp#L113
+```cpp
+                // use buffered_iterator here
+                // b is incremented in msgpack::unpack() and fetch data from sink
+                // via coroutine2 mechanism
+                auto b = boost::spirit::make_default_multi_pass(buffered_iterator(source));
+                auto e = boost::spirit::make_default_multi_pass(buffered_iterator());
+
+                // This is usually an infinity look, but for test, loop is finished when
+                // two message pack data is processed.
+                for (int i = 0; i != 2; ++i) {
+                    auto oh = msgpack::unpack(b, e);
+                    std::cout << oh.get() << std::endl;
+                }
+```
+
+`b` is the data source. The type of `b` is `buffered_iterator`. It is defined https://github.com/redboltz/msgpack-c/blob/x3_parse/example/x3/stream_unpack.cpp#L34. The iterator contains pull_type of the Boost.Coroutine2. The data type of pull/push is `std::shared_ptr<std::vector<char>>`. The data is pushed at https://github.com/redboltz/msgpack-c/blob/x3_parse/example/x3/stream_unpack.cpp#L142.
+
+If `b` spent all data, then pull the next data from the source. That means `do_read()` and [`unpack()`](https://github.com/redboltz/msgpack-c/blob/x3_parse/example/x3/stream_unpack.cpp#L122) contexts switch back and forth.
 
