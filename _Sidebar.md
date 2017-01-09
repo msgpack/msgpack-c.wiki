@@ -8,6 +8,7 @@
       * [object](v2_0_cpp_object)
       * [adaptor](v2_0_cpp_adaptor)
       * [API versioning](v2_0_cpp_versioning)
+      * [x3_parse](v_2_0_cpp_x3_parse)(experimental)
     * [msgpack-c (C)](v2_0_c_overview)
     * [API reference](http://c.msgpack.org/)
   * v1.1.x - v1.4.x
