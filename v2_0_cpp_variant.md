@@ -34,7 +34,7 @@ msgpack-c doesn't have `boost::variant` adaptor. But `msgpack::type::variant` ca
 | BIN | msgpack::type::raw_ref |
 | EXT | msgpack::type::ext_ref |
 | ARRAY | std::vector&lt;msgpack::type::variant_ref&gt; |
-| MAP | std::multimap&lt;msgpack::type::variant, msgpack::type::variant_ref&gt; |
+| MAP | std::multimap&lt;msgpack::type::variant_ref, msgpack::type::variant_ref&gt; |
 
 ## Usecase
 
