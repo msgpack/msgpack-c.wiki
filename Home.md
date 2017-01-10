@@ -14,7 +14,7 @@
 ## 01/10/2017
 
 msgpack-c 2.1.0 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-2.1.0
-
+You can use [MSGPACK_NVP](https://github.com/msgpack/msgpack-c/wiki/v2_0_cpp_adaptor#since-210), and [iterator based parse/unpack function (experimental)](https://github.com/msgpack/msgpack-c/wiki/v_2_0_cpp_x3_parse).
 ## 06/25/2016
 
 msgpack-c 2.0.0 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-2.0.0
