@@ -1,6 +1,7 @@
 # Welcome to the msgpack-c wiki!
 
-* [msgpack-c version 2.0.0](v2_0_cpp_overview) Current release
+* [msgpack-c version 2.1.0](v2_0_cpp_overview) Current release
+* [msgpack-c version 2.0.0](v2_0_cpp_overview)
 * [msgpack-c version 1.4.2](v1_1_cpp_overview) 
 * [msgpack-c version 1.4.1](v1_1_cpp_overview)
 * [msgpack-c version 1.3.x](v1_1_cpp_overview)
@@ -9,6 +10,10 @@
 * [msgpack-c version 1.0.x](v1_0_cpp_overview)
 
 # News
+
+## 01/10/2017
+
+msgpack-c 2.1.0 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-2.1.0
 
 ## 06/25/2016
 
