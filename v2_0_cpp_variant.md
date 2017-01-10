@@ -16,7 +16,7 @@ msgpack-c doesn't have `boost::variant` adaptor. But `msgpack::type::variant` ca
 | NEGATIVE_INTEGER | int64_t |
 | FLOAT | double |
 
-## `msgpack::type::variant`
+### `msgpack::type::variant`
 
 | msgpack::type | variant type |
 | --- | --- |
@@ -26,7 +26,7 @@ msgpack-c doesn't have `boost::variant` adaptor. But `msgpack::type::variant` ca
 | ARRAY | std::vector&lt;msgpack::type::variant&gt; |
 | MAP | std::multimap&lt;msgpack::type::variant, msgpack::type::variant&gt; |
 
-## `msgpack::type::variant_ref`
+### `msgpack::type::variant_ref`
 
 | msgpack::type | variant type |
 | --- | --- |
@@ -35,3 +35,12 @@ msgpack-c doesn't have `boost::variant` adaptor. But `msgpack::type::variant` ca
 | EXT | msgpack::type::ext_ref |
 | ARRAY | std::vector&lt;msgpack::type::variant_ref&gt; |
 | MAP | std::multimap&lt;msgpack::type::variant, msgpack::type::variant_ref&gt; |
+
+## Usecase
+
+msgpack-c has a variant type `msgpack::object`. However, it is difficult to modify. For example, you can't insert/delete ARRAY, MAP items. You can't change STR, BIN, EXT fields. You can do that using `msgpack::type::variant`. So, you can use it when you want to treat unpredictable msgpack data structures and need to modify them.
+
+## Example
+
+ * https://github.com/msgpack/msgpack-c/blob/master/example/boost/msgpack_variant_capitalize.cpp
+ * https://github.com/msgpack/msgpack-c/blob/master/example/boost/msgpack_variant_mapbased.cpp
