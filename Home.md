@@ -11,6 +11,11 @@
 
 # News
 
+## 02/14/2017
+
+msgpack-c 2.1.1 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-2.1.1
+unpacker's memory management bug has been fixed. See #561, #562.
+
 ## 01/10/2017
 
 msgpack-c 2.1.0 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-2.1.0
