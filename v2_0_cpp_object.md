@@ -3,6 +3,23 @@
 ## What is msgpack::object
 
 msgpack::object is a kind of variant type. The internal type of the msgpack::object is corresponding to the [msgpack format](https://github.com/msgpack/msgpack/blob/master/spec.md#formats).
+Here is the list of types.
+
+|MessagePack type|msgpack-c type|
+|---|---|
+|nil|msgpack::type::NIL|
+|boolean|msgpack::type::BOOLEAN|
+|uint|msgpack::type::POSITIVE_INTEGER|
+|int|msgpack::type::NEGATIVE_INTEGER|
+|float 32|msgpack::type::FLOAT32|
+|float 64|msgpack::type::FLOAT64|
+|str|msgpack::type::STR|
+|bin|msgpack::type::BIN|
+|ext|msgpack::type::EXT|
+|array|msgpack::type::ARRAY|
+|map|msgpack::type::MAP|
+
+You can get the type of `msgpack::object` via `type` member variable.
 
 If the type of msgpack::object is array or map, the object has children. So msgpack::object is a composite structure.
 
