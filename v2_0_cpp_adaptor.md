@@ -18,6 +18,9 @@ msgpack-c provides predefined adaptors for C++ primitive types and standard libr
 | unsigned ints *2  | positive integer            |    |
 | float             | float32                     |since 2.1.0|
 | double            | float64                     |    |
+| T[]               | array                       |since 2.0.0|
+| char[]            | str                         |since 2.0.0|
+| unsigned char[]   | bin                         |since 2.0.0|
 | std::list         | array                       |    |
 | std::map          | array                       |    |
 | std::pair         | array                       |    |
