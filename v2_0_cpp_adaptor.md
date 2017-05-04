@@ -26,9 +26,15 @@ msgpack-c provides predefined adaptors for C++ primitive types and standard libr
 | std::vector       | array                       |    |
 | std::vector&lt;char&gt; | bin                   |    |
 | std::vector&lt;unsigned char&gt; | bin          |since 1.2.0|
+
+
+| msgpack type      | msgpack::object type        |note|
+|:----------------- |:--------------------------- |:---|
 | array_ref *3       | array                      |since 1.2.0|
 | raw_ref *3         | bin                        |    |
 | v4raw_ref *3       | str                        |since 1.2.0|
+| ext                | ext                        |    |
+| ext_ref *3         | ext                        |    |
 
 | C++11 type         | msgpack::object type        |note|
 |:------------------ |:--------------------------- |:---|
