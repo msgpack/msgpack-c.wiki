@@ -31,6 +31,7 @@ msgpack-c provides predefined adaptors for C++ primitive types and standard libr
 | msgpack type      | msgpack::object type        |note|
 |:----------------- |:--------------------------- |:---|
 | nil_t             | nil                         |    |
+| tuple             | array                       |    |
 | array_ref *3      | array                       |since 1.2.0|
 | raw_ref *3        | bin                         |    |
 | v4raw_ref *3      | str                         |since 1.2.0|
