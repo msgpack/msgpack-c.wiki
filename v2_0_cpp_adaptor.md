@@ -25,10 +25,10 @@ msgpack-c provides predefined adaptors for C++ primitive types and standard libr
 | std::string       | str                         |    |
 | std::vector       | array                       |    |
 | std::vector&lt;char&gt; | bin                   |    |
-| std::vector&lt;unsigned char&gt; | bin                   |since 1.2.0|
-| array_ref         | array                       |since 1.2.0|
-| raw_ref           | bin                         |    |
-| v4raw_ref           | str                         |since 1.2.0|
+| std::vector&lt;unsigned char&gt; | bin          |since 1.2.0|
+| array_ref *3       | array                      |since 1.2.0|
+| raw_ref *3         | bin                        |    |
+| v4raw_ref *3       | str                        |since 1.2.0|
 
 | C++11 type         | msgpack::object type        |note|
 |:------------------ |:--------------------------- |:---|
@@ -58,6 +58,8 @@ signed char, signed short, signed int, signed long, signed long long
 *2 unsigned ints
 unsigned char, unsigned short, unsigned int, signed long, signed long long
 
+*3 xxx_ref types
+enforce packing types without copies.
 
 msgpack::object type is defined as follows:
 https://github.com/msgpack/msgpack/blob/master/spec.md
