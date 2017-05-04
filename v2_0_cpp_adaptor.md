@@ -40,6 +40,7 @@ msgpack-c provides predefined adaptors for C++ primitive types and standard libr
 | boost type         | msgpack::object type        |note|
 |:------------------ |:--------------------------- |:---|
 | string_ref         | str                         |since 1.2.0|
+| string_view         | str                         |since 2.1.0|
 | optional           | depends on optional type    |since 1.2.0|
 | fusion sequence    | array                       |since 1.2.0|
 | [variant](v2_0_cpp_variant)    | all types                       |since 1.2.0|
