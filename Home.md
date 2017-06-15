@@ -6,6 +6,12 @@
 
 # News
 
+## 06/15/2017
+
+msgpack-c 2.1.3 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-2.1.3 
+Warnings on gcc-7 is solved (on 2.1.2, some warnings are remained on sevral environment. )
+Added C++17 support.
+
 ## 06/07/2017
 
 msgpack-c 2.1.2 has been released! See https://github.com/msgpack/msgpack-c/releases/tag/cpp-2.1.2 
