@@ -137,7 +137,7 @@ msgpack_unpacker_destroy(&unp);
 When you use msgpack_unpacker on the heap, use msgpack_unpacker_new() and msgpack_unpacker_free() as follows:
 
 ```C
-/* unpacker on the stack */
+/* unpacker on the heap */
 msgpack_unpacker* unp = msgpack_unpacker_new(100);
 if (unp) {
     /* Do unpacking */
@@ -186,13 +186,13 @@ Now, msgpack_unpacker is ready to unpack. An unpacked object is stored in msgpac
 ```C
     {
         msgpack_unpacked und;
-        msgpack_unpacked_return ret;
+        msgpack_unpack_return ret;
         msgpack_unpacked_init(&und);
         ret = msgpack_unpacker_next(&unp, &upd);
         switch(ret) {
         case MSGPACK_UNPACK_SUCCESS:
             {
-                msgpack_object obj = ret.data;
+                msgpack_object obj = upd.data;
                 /* Extract msgpack_object and use it. */
             }
             break;
