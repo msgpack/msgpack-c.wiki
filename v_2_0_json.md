@@ -1,10 +1,10 @@
-# Using msgpack-c with json
-msgpack-c partially supported json.
+# Using msgpack-c with JSON
+msgpack-c partially supported JSON.
 
 ## conversion table
 
-|from \ to|MessagePack formatted byte stream|[msgpack::object](v2_0_cpp_object)|json|
+|from \ to|[MessagePack formatted byte stream](https://github.com/msgpack/msgpack/blob/master/spec.md)|[msgpack::object](v2_0_cpp_object)|[JSON](http://www.json.org/)|
 |---|---|---|---|
-|**MessagePack formatted byte stream**|-|[unpack](v2_0_cpp_unpacker)|not directly supported. Create [msgpack::object](v2_0_cpp_object) first.|
+|**[MessagePack formatted byte stream](https://github.com/msgpack/msgpack/blob/master/spec.md)**|-|[unpack](v2_0_cpp_unpacker)|not directly supported. Create [msgpack::object](v2_0_cpp_object) first.|
 |**[msgpack::object]((v2_0_cpp_object))**|[pack](v2_0_cpp_packer)|-|apply std::ostream <<|
-|**json**|not supported. Use other libraries such as [JSON for Modern C++](https://github.com/nlohmann/json#binary-formats-cbor-and-messagepack)|not supported|-|
+|**[JSON](http://www.json.org/)**|not supported. Use other libraries such as [JSON for Modern C++](https://github.com/nlohmann/json#binary-formats-cbor-and-messagepack)|not supported|-|
