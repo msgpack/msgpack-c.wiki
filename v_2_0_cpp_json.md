@@ -1,5 +1,5 @@
 # Using msgpack-c with JSON
-msgpack-c partially supported JSON.
+msgpack-c partially supported JSON. If you use msgpack-c and [JSON for Modern C++](https://github.com/nlohmann/json#binary-formats-cbor-and-messagepack) together, most of use-cases are covered.
 
 ## conversion table
 
