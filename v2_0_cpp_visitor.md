@@ -10,7 +10,8 @@ struct visitor {
     bool visit_boolean(bool v);
     bool visit_positive_integer(uint64_t v);
     bool visit_negative_integer(int64_t v);
-    bool visit_float(double v);
+    bool visit_float32(float v);
+    bool visit_float64(double v);
     bool visit_str(const char* v, uint32_t size);
     bool visit_bin(const char* v, uint32_t size);
     bool visit_ext(const char* v, uint32_t size);
@@ -46,7 +47,10 @@ struct null_visitor {
     bool visit_negative_integer(int64_t /*v*/) {
         return true;
     }
-    bool visit_float(double /*v*/) {
+    bool visit_float32(float /*v*/) {
+        return true;
+    }
+    bool visit_float64(double /*v*/) {
         return true;
     }
     bool visit_str(const char* /*v*/, uint32_t /*size*/) {
