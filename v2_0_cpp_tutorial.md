@@ -127,6 +127,7 @@ Output:
   |    |                        |
   |    3 bytes string           4 bytes string
   |    [    key        ] [val]  [     key            ] [val]
+  |    [    element 1        ]  [     element 2            ]
 2 length map
 ```
 
