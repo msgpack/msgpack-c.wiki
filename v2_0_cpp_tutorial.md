@@ -107,19 +107,19 @@ You can pack `std::map` as follows:
 ```cpp
 int main() {
     std::stringstream ss;
-    std::map<std::string, int> v { { "ABC", 5 }, { "DEF", 2 } };
+    std::map<std::string, int> v { { "ABC", 5 }, { "DEFG", 2 } };
     msgpack::pack(ss, v);
     hex_dump(std::cout, ss.str()) << std::endl;
 }
 ```
-https://wandbox.org/permlink/95sFTsaAGj6OuaH7
+https://wandbox.org/permlink/4ZiGGpxYZ9eeRlBF
 
 Output:
 ```
-0x82 0xa3 0x41 0x42 0x43 0x05 0xa3 0x44 0x45 0x46 0x02 
-  A    A   'A'  'B'  'C'    5   A   'D'  'E'  'F'    2  
+0x82 0xa3 0x41 0x42 0x43 0x05 0xa4 0x44 0x45 0x46 0x47 0x02 
+  A    A   'A'  'B'  'C'    5   A   'D'  'E'  'F'  'G'    2  
   |    |                        |
   |    |                        |
-  |    3 bytes string           3 bytes string
+  |    3 bytes string           4 bytes string
 2 length map
 ```
