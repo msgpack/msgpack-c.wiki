@@ -72,3 +72,54 @@ You get the following output:
 See https://msgpack.org/
 
 This is a string example. Other types are mapped as documented [here](v2_0_cpp_adaptor).
+
+### Aggregate value
+
+#### Arrays
+
+You can pack `std::vector` as follows:
+
+```cpp
+int main() {
+    std::stringstream ss;
+    std::vector<int> v { 1, 5, 8, 2, 6 };
+    msgpack::pack(ss, v);
+    hex_dump(std::cout, ss.str()) << std::endl;
+}
+```
+https://wandbox.org/permlink/ZB2aAMOgRRQ2Mzvc
+
+Output:
+
+```
+0x95 0x01 0x05 0x08 0x02 0x06 
+  A     1    5    8    2    6
+  |
+  5 length array
+```
+
+Other sequential container can be packed in the same way.
+
+#### Maps
+
+You can pack `std::map` as follows:
+
+```cpp
+int main() {
+    std::stringstream ss;
+    std::map<std::string, int> v { { "ABC", 5 }, { "DEF", 2 } };
+    msgpack::pack(ss, v);
+    hex_dump(std::cout, ss.str()) << std::endl;
+}
+```
+https://wandbox.org/permlink/95sFTsaAGj6OuaH7
+
+Output:
+```
+0x82 0xa3 0x41 0x42 0x43 0x05 0xa3 0x44 0x45 0x46 0x02 
+  A    A   'A'  'B'  'C'    5   A   'D'  'E'  'F'    2  
+  |    |                        |
+  |    |                        |
+  |    3 bytes string           3 bytes string
+2 length map
+```
