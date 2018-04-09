@@ -98,7 +98,7 @@ Output:
   5 length array
 ```
 
-Other sequential container can be packed in the same way.
+Other sequential containers can be packed in the same way.
 
 #### Maps
 
@@ -123,3 +123,5 @@ Output:
   |    3 bytes string           4 bytes string
 2 length map
 ```
+
+Other associative containers can be packed in the same way.
