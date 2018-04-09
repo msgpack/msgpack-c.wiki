@@ -33,7 +33,7 @@ Because some environment often has installed older-version of the `msgpack-c` in
 
 ### Single value
 
-Let's pack the small string "compact". Pack means encoding C++ types to MessagePack format data.
+Let's pack the small string "compact". Pack means encoding C++ types to [MessagePack formatted](https://github.com/msgpack/msgpack/blob/master/spec.md) data.
 Here is an example:
 
 ```cpp
