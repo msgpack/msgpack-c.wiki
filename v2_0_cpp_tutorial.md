@@ -31,9 +31,11 @@ Because some environment often has installed older-version of the `msgpack-c` in
 
 ## Packing
 
+Pack means encoding C++ types to [MessagePack formatted](https://github.com/msgpack/msgpack/blob/master/spec.md) data.
+
 ### Single value
 
-Let's pack the small string "compact". Pack means encoding C++ types to [MessagePack formatted](https://github.com/msgpack/msgpack/blob/master/spec.md) data.
+Let's pack the small string "compact". 
 Here is an example:
 
 ```cpp
@@ -66,6 +68,9 @@ You get the following output:
 
 ```
 0xa7 0x63 0x6f 0x6d 0x70 0x61 0x63 0x74 
+  A   'c'  'o'  'm'  'p'  'a'  'c'  't'
+  |
+  7 bytes string
 ```
 
 `A7` means 7 bytes string. And the body of the string continues.
