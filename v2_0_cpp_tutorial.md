@@ -64,7 +64,7 @@ int main() {
 
 https://wandbox.org/permlink/c6oFGZWtYiGNF8f6
 
-You get the following output:
+You get the following packed data:
 
 ```
 0xa7 0x63 0x6f 0x6d 0x70 0x61 0x63 0x74 
@@ -94,7 +94,7 @@ int main() {
 ```
 https://wandbox.org/permlink/ZB2aAMOgRRQ2Mzvc
 
-Output:
+Packed data:
 
 ```
 0x95 0x01 0x05 0x08 0x02 0x06 
@@ -119,7 +119,7 @@ int main() {
 ```
 https://wandbox.org/permlink/4ZiGGpxYZ9eeRlBF
 
-Output:
+Packed data:
 ```
 0x82 0xa3 0x41 0x42 0x43 0x05 0xa4 0x44 0x45 0x46 0x47 0x02 
   |    |   'A'  'B'  'C'    5   |   'D'  'E'  'F'  'G'    2  
