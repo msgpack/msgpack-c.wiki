@@ -11,6 +11,7 @@
       * [API versioning](v2_0_cpp_versioning)
       * [x3_parse](v_2_0_cpp_x3_parse)(experimental)
       * [json](v_2_0_cpp_json)
+      * [zone](v1_2_zone)
     * [msgpack-c (C)](v2_0_c_overview)
     * [API reference](http://c.msgpack.org/)
   * v1.1.x - v1.4.x
@@ -21,6 +22,7 @@
       * [object](v1_1_cpp_object)
       * [adaptor](v1_1_cpp_adaptor)
       * [API versioning](v1_1_cpp_versioning)
+      * [zone](v1_2_zone)
     * [msgpack-c (C)](v1_1_c_overview)
   * v1.0.x
     * [msgpack-c (C++)](v1_0_cpp_overview)
