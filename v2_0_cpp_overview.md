@@ -63,4 +63,4 @@ sudo make install
 * [object](v2_0_cpp_object)
 * [adaptor](v2_0_cpp_adaptor)
 * [API versioning](v2_0_cpp_versioning)
-* zone
+* [zone](v1_2_zone)
