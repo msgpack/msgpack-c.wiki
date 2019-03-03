@@ -102,4 +102,4 @@ sudo make install
 * [object](v1_1_cpp_object)
 * [adaptor](v1_1_cpp_adaptor)
 * [API versioning](v1_1_cpp_versioning)
-* zone
+* [zone](v1_2_zone)
