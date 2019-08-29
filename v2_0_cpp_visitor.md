@@ -193,7 +193,8 @@ int main()
     std::string json_like;
     json_like_visitor v(json_like);
     std::size_t off = 0;
-    bool ret = msgpack::v2::parse(ss.str().data(), ss.str().size(), off, v);
+    std::string const& str = ss.str();
+    bool ret = msgpack::v2::parse(str.data(), str.size(), off, v);
     assert(ret);
     assert("{\"key\":[42,null,true]}" == json_like);
 }
