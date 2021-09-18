@@ -1,7 +1,7 @@
 * [Home](Home)
   * v2.0.x or later
     * [msgpack-c (C++)](v2_0_cpp_overview)
-      * [install boost](install_boost)
+      * [install boost](install_boost) since 4.0
       * [tutorial](v2_0_cpp_tutorial)
       * [configure](v2_0_cpp_configure)
       * [pack](v2_0_cpp_packer)
