@@ -23,7 +23,7 @@ spirit(x3)|https://github.com/boostorg/spirit
 
 ### Download and add include path (No install required just place files)
 1. Download boost libraries https://www.boost.org/users/download/
-2. Add `BOOST_PATH/include` to your include path.
+2. Add `BOOST_PATH` to your include path. `BOOST_PATH` is for example `boost_1_77_0`.  It has `boost` sub-directory. In `boost` directory, all headers exist.
 
 ### Using package manager
 #### vcpkg
