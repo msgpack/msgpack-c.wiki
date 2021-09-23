@@ -28,7 +28,7 @@ spirit(x3)|https://github.com/boostorg/spirit
 ### Using package manager
 #### vcpkg
 ```
-vcpkg install boost-assert boost-numeric-conversion boost-variant boost-utility boost-fusion boost-optional boost-predef boost-preprosessor
+vcpkg install boost-assert boost-numeric-conversion boost-variant boost-utility boost-fusion boost-optional boost-predef boost-preprocessor
 ```
 
 #### yum
