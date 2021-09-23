@@ -30,6 +30,14 @@ spirit(x3)|https://github.com/boostorg/spirit
 ```
 vcpkg install boost-assert boost-numeric-conversion boost-variant boost-utility boost-fusion boost-optional boost-predef boost-preprocessor
 ```
+For test:
+```
+vcpkg install boost-test
+```
+For examples:
+```
+vcpkg install boost-timer
+```
 
 #### yum
 ```
