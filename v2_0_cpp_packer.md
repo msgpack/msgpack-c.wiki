@@ -4,7 +4,7 @@
 
 msgpack::packer packs any data to [msgpack format](https://github.com/msgpack/msgpack/blob/master/spec.md#formats). Currently, the following formats are supported:
 
-https://github.com/msgpack/msgpack-c/tree/master/include/msgpack/adaptor
+https://github.com/msgpack/msgpack-c/tree/cpp_master/include/msgpack/adaptor
 
 In addition, you can pack msgpack::object.
 
