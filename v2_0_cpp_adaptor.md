@@ -358,6 +358,33 @@ struct convert<my_class> {
     }
 };
 ```
+##### accessing private members
+non-intrusive approach can't access the target class's private members because of non-intrusive.
+In order to access private members from adaptor class template specializations, you need to define friend class template declaration in the target class (intrusively) as follows:
+
+```cpp
+class my_class {
+    // ...
+    template <typename T, typename Enabler>
+    friend struct msgpack::MSGPACK_DEFAULT_API_NS::adaptor::pack;
+
+    template <typename T, typename Enabler>
+    friend struct msgpack::MSGPACK_DEFAULT_API_NS::adaptor::convert;
+
+    template <typename T, typename Enabler>
+    friend struct msgpack::MSGPACK_DEFAULT_API_NS::adaptor::object;
+
+    template <typename T, typename Enabler>
+    friend struct msgpack::MSGPACK_DEFAULT_API_NS::adaptor::object_with_zone;
+
+    template <typename T, typename Enabler>
+    friend struct msgpack::MSGPACK_DEFAULT_API_NS::adaptor::as;
+
+    // ...
+};
+```
+
+You need to declare only the class template specializations that you defined.
 
 
 #### non default constructible class support (C++11 only, since 1.2.0)
