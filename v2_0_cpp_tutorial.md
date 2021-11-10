@@ -11,7 +11,7 @@ g++ -Ipath_to_msgpack-c/include your_source.cpp
 In order to use `msgpack-c`, you need to include `msgpack.hpp` in your source code.
 It is a convenience header file that contains all `msgpack-c` functionalities. 
 
-After include the header file, I recommend checking the version of `msgpack-c`.
+After including the header file, it is recommended to check the version of `msgpack-c`.
 
 Here is an example:
 
@@ -27,7 +27,7 @@ int main() {
 
 https://wandbox.org/permlink/9g8uhDsVHAW1rpwV
 
-Because some environment often has installed older-version of the `msgpack-c` in `/usr/include`. It is very confusing. So I recommend the version of `msgpack-c` that actually you include.
+Since some environments often have an older-version of the `msgpack-c` installed in `/usr/include`, it can cause confusion when building. Do check the version of `msgpack-c` in your include path.
 
 ## Packing
 
@@ -73,8 +73,8 @@ You get the following packed data:
   7 bytes string
 ```
 
-`A7` means 7 bytes string. And the body of the string continues.
-See https://msgpack.org/
+`A7` means what follows is a 7 bytes string. The body of the string comes right after `A7`.
+See https://msgpack.org/ for details on the format specs.
 
 This is a string example. Other types are mapped as documented [here](v2_0_cpp_adaptor).
 
@@ -132,4 +132,4 @@ Packed data:
 2 length map
 ```
 
-Other associative containers can be packed in the same way.
+Other associative containers can also be packed in the same way.
