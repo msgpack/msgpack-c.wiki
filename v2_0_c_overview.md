@@ -188,17 +188,17 @@ Now, msgpack_unpacker is ready to unpack. An unpacked object is stored in msgpac
         msgpack_unpacked und;
         msgpack_unpack_return ret;
         msgpack_unpacked_init(&und);
-        ret = msgpack_unpacker_next(&unp, &upd);
+        ret = msgpack_unpacker_next(&unp, &und);
         switch(ret) {
         case MSGPACK_UNPACK_SUCCESS:
             {
-                msgpack_object obj = upd.data;
+                msgpack_object obj = und.data;
                 /* Extract msgpack_object and use it. */
             }
             break;
         case MSGPACK_UNPACK_CONTINUE:
             /* cheking capacity, reserve buffer, copy additional data to the buffer, */
-            /* notify consumed buffer size, then call msgpack_unpacker_next(&unp, &upd) again */
+            /* notify consumed buffer size, then call msgpack_unpacker_next(&unp, &und) again */
             break;
         case MSGPACK_UNPACK_PARSE_ERROR:
             /* Error process */
