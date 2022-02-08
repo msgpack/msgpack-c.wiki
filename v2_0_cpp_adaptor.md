@@ -117,7 +117,7 @@ I use JSON to help understanding. But actual condition is msgpack format.
 
 The macro MSGPACK_DEFINE provides packing, converting to msgpack object with zone, and converting to your_class from msgpack::object functionalities. your_class is packed/converted as msgpack array.
 
-https://github.com/msgpack/msgpack-c/blob/master/example/cpp03/class_intrusive.cpp
+https://github.com/msgpack/msgpack-c/blob/cpp_master/example/cpp03/class_intrusive.cpp
 
 When you want to adapt your class with its base classes ,use MSGPACK_BASE macro.
 
