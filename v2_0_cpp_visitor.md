@@ -112,7 +112,7 @@ The member functions named `visit_xxx()` are visitors for leaf elements. `start_
 Here is an example that coverts msgpack formatted bytes to JSON like structure (I omit string escape because that is not a point I want to demonstrate):
 
 ```C++
-struct json_like_visitor : msgpack::v2::null_visitor {
+struct json_like_visitor : msgpack::null_visitor {
     json_like_visitor(std::string& s):m_s(s) {}
 
     bool visit_nil() {
@@ -194,7 +194,7 @@ int main()
     json_like_visitor v(json_like);
     std::size_t off = 0;
     std::string const& str = ss.str();
-    bool ret = msgpack::v2::parse(str.data(), str.size(), off, v);
+    bool ret = msgpack::parse(str.data(), str.size(), off, v);
     assert(ret);
     assert("{\"key\":[42,null,true]}" == json_like);
 }
