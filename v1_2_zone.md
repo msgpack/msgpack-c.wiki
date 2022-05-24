@@ -2,7 +2,7 @@ A zone is an object that manages allocations and deallocations of memory during 
 
 This permits you to implement advanced memory management strategies, such as assigning each serialized object to its own memory pool, or permitting certain types of serialized objects to share memory pools.
 
-Two zone implementations currently exist, one for [C++03](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/v1/detail/cpp03_zone.hpp) and one for [C++11](https://github.com/msgpack/msgpack-c/blob/master/include/msgpack/v1/detail/cpp11_zone.hpp).
+Two zone implementations currently exist, one for [C++03](https://github.com/msgpack/msgpack-c/blob/cpp_master/include/msgpack/v1/detail/cpp03_zone.hpp) and one for [C++11](https://github.com/msgpack/msgpack-c/blob/cpp_master/include/msgpack/v1/detail/cpp11_zone.hpp).
 
 A zone can handle allocations of both aligned and non-aligned memory, with its `allocate_aligned()` and `allocate_non_aligned()` member functions.  Additionally, it provides static `new()` and `delete()` operators, as well as allocate() functions for objects that handle any reasonable number of parameters.
 
