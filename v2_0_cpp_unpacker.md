@@ -266,7 +266,7 @@ struct depth_size_overflow : public size_overflow {
 
 You can protect your application from malformed msgpack format data.
 
-See https://github.com/msgpack/msgpack-c/blob/master/test/limit.cpp
+See https://github.com/msgpack/msgpack-c/blob/cpp_master/test/limit.cpp
 
 #### Memory management
 
