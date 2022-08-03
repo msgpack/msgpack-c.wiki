@@ -1,6 +1,9 @@
 # Configuration (preprocessor macro)
+## MSGPACK_NO_BOOST  (since 4.1.0)
+Default value: not defined.
+Remove boost libraries dependecy ans use internal copied and modified boost library.
 
-## MSGPACK_USE_BOOST (since 1.2.0)
+## MSGPACK_USE_BOOST (since 1.2.0)(until 4.0.0)
 
 Default value: not defined.
 
