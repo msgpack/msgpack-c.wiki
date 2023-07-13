@@ -14,5 +14,4 @@ else()
 endif()
 ```
 
-See also #1079
-
+See also [#1079](https://github.com/msgpack/msgpack-c/issues/1079)
