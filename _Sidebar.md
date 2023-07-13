@@ -1,5 +1,5 @@
 * [Home](Home)
-  * [5.x to 6.x migration note](migrate_5to6)
+  * [Q&A](qanda)
   * v2.0.x or later
     * [msgpack-c (C++)](v2_0_cpp_overview)
       * [install boost](install_boost) since 4.0
