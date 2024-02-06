@@ -13,6 +13,7 @@
       * [API versioning](v2_0_cpp_versioning)
       * [x3_parse](v_2_0_cpp_x3_parse)(experimental)
       * [json](v_2_0_cpp_json)
+      * [variant](v2_0_cpp_variant)
       * [zone](v1_2_zone)
     * [msgpack-c (C)](v2_0_c_overview)
     * [API reference](http://c.msgpack.org/)
