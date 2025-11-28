@@ -95,7 +95,7 @@ When you want to adapt your class to msgpack, use MSGPACK_DEFINE macro.
 | MSGPACK_DEFINE_ARRAY | array                       |since 1.2.0|
 | MSGPACK_DEFINE_MAP   | map                         |since 1.2.0|
 
-*3 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is adapted to array, otherwise adapted to map.
+*3 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is adapted to map, otherwise adapted to array.
 
 ```C++
 #include <msgpack.hpp>
