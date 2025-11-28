@@ -71,7 +71,7 @@ When you want to adapt your class to msgpack, use MSGPACK_DEFINE macro.
 | MSGPACK_DEFINE_ARRAY | array                       |since 1.2.0|
 | MSGPACK_DEFINE_MAP   | map                         |since 1.2.0|
 
-*3 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is adapted to array, otherwise adapted to map.
+*3 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_DEFINE is adapted to map, otherwise adapted to array.
 
 ```C++
 #include <msgpack.hpp>
@@ -126,7 +126,7 @@ struct your_class : base1, base2 {
 | MSGPACK_BASE_ARRAY   | array                       |
 | MSGPACK_BASE_MAP     | map                         |
 
-*4 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_BASE is adapted to array, otherwise adapted to map.
+*4 When you define MSGPACK_USE_DEFINE_MAP, MSGPACK_BASE is adapted to map, otherwise adapted to array.
 
 You must use MSGPACK_BASE with MSGPACK_DEFINE, MSGPACK_BASE_ARRAY with MSGPACK_DEFINE_ARRAY, or MSGPACK_BASE_MAP with MSGPACK_DEFINE_MAP. When you use MSGPACK_BASE_MAP, the key is the STR of the base class name.
 
