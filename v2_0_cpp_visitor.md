@@ -14,7 +14,11 @@ struct visitor {
     bool visit_float64(double v);
     bool visit_str(const char* v, uint32_t size);
     bool visit_bin(const char* v, uint32_t size);
-    bool visit_ext(const char* v, uint32_t size);
+
+    // Since 9.0.0, before 9.0.0 the signature was as follows:
+ // bool visit_ext(const char* v, uint32_t size);
+    bool visit_ext(const char* v, size_t size);
+
     bool start_array(uint32_t num_elements);
     bool start_array_item();
     bool end_array_item();
@@ -59,9 +63,13 @@ struct null_visitor {
     bool visit_bin(const char* /*v*/, uint32_t /*size*/) {
         return true;
     }
-    bool visit_ext(const char* /*v*/, uint32_t /*size*/) {
+
+    // Since 9.0.0, before 9.0.0 the signature was as follows:
+ // bool visit_ext(const char* /*v*/, uint32_t /*size*/) {
+    bool visit_ext(const char* /*v*/, size_t /*size*/) {
         return true;
     }
+
     bool start_array(uint32_t /*num_elements*/) {
         return true;
     }
